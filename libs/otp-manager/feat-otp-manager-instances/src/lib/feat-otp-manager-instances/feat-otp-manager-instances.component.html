@@ -1,0 +1,19 @@
+<div class="relative flex flex-col flex-1 p-4 gap-4">
+  <div class="text-primary text-lg font-semibold">
+    {{ 'otp.instances.table' | translate }}
+  </div>
+
+  <!-- Instances table -->
+  <div class="w-full h-full">
+    <ui-table-instances
+      [instances]="instances()"
+      [isLoading]="isLoading()"
+      [build]="builds()"
+      (refreshInstances)="loadInstances()"
+      (newInstance)="createInstance($event)"
+      (deleteInstance)="deleteInstance($event)"
+      (startInstanceClick)="startInstance($event)"
+      (stopInstanceClick)="stopInstance($event)"
+    ></ui-table-instances>
+  </div>
+</div>

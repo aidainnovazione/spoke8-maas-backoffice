@@ -1,0 +1,62 @@
+<ui-modal #modal>
+  <div class="flex flex-col gap-4 rounded bg-primary-rest w-[700px] h-[500px]">
+    <div class="text-primary text-xl font-semibold">
+      {{
+        mode() === 'edit'
+          ? ('otp.build.editTitle' | translate)
+          : ('otp.build.modalTitle' | translate)
+      }}
+    </div>
+
+    <div class="flex flex-1">
+      <ag-grid-angular
+        class="ag-theme-material w-full h-full"
+        [gridOptions]="gridOptions"
+        [rowData]="transitFeeds()"
+        (gridReady)="onGridReady($event)"
+      ></ag-grid-angular>
+    </div>
+
+    <div class="flex">
+      <form [formGroup]="buildForm" class="flex flex-col gap-4 w-full p-4">
+        <div class="grid grid-cols-2 gap-4">
+          <div class="flex flex-col gap-2">
+            <label for="name" class="text-sm text-primary font-semibold">
+              {{ 'otp.build.buildName' | translate }}
+            </label>
+            <input
+              id="name"
+              type="text"
+              formControlName="name"
+              [placeholder]="'otp.build.buildName' | translate"
+              class="p-2 border rounded bg-primary-rest text-primary border-border focus:outline-none focus:ring-2 focus:ring-brand"
+            />
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="flex items-center justify-end gap-4">
+      <ui-button
+        [btnStyle]="
+          'rounded border-0 p-2 font-semibold text-brand bg-primary-rest'
+        "
+        (click)="onClose()"
+      >
+        {{ 'common.cancel' | translate }}
+      </ui-button>
+      <ui-button
+        [btnStyle]="
+          'rounded border-0 p-2 font-semibold text-white bg-blue-600 hover:bg-blue-700'
+        "
+        (click)="onConfirm()"
+      >
+        {{
+          mode() === 'edit'
+            ? ('common.edit' | translate)
+            : ('common.create' | translate)
+        }}
+      </ui-button>
+    </div>
+  </div>
+</ui-modal>

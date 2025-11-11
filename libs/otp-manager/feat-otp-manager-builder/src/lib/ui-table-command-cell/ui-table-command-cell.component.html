@@ -1,0 +1,22 @@
+<div
+  class="flex gap-2 items-center justify-center h-full"
+  style="padding-top: 8px"
+>
+  @if (!isRunning) {
+  <button
+    class="flex h-6 w-6 items-center justify-center"
+    (click)="handleAction('start')"
+    title="Start"
+  >
+    <mat-icon class="cursor-pointer text-brand text-xl">play_arrow</mat-icon>
+  </button>
+  } @else {
+  <button
+    class="flex h-6 w-6 items-center justify-center"
+    (click)="handleAction('stop')"
+    title="Stop"
+  >
+    <mat-icon class="cursor-pointer text-red-500 text-xl">stop</mat-icon>
+  </button>
+  }
+</div>

@@ -1,0 +1,53 @@
+:root,
+.light {
+  --ng-datepicker-border-radius: 4px;
+  --ng-datepicker-hover-box-shadow: 0 1.2px 3px rgba(0, 0, 0, 0.1);
+}
+
+.date-picker {
+  border-radius: var(--ng-datepicker-border-radius) !important;
+  border: 2px solid rgb(var(--sys-color-bg-inverse-darker));
+  box-shadow: none !important;
+}
+
+.date-picker:hover {
+  box-shadow: var(--ng-datepicker-hover-box-shadow);
+}
+
+.mat-calendar-body-cell-content,
+.mat-date-range-input-separator {
+  background-color: rgb(var(--sys-color-bg-primary-rest)) !important;
+  color: rgb(var(--sys-color-text-primary)) !important;
+}
+
+.mat-datepicker-content .mat-calendar {
+  background-color: rgb(var(--sys-color-bg-primary-rest)) !important;
+  color: rgb(var(--sys-color-text-primary)) !important;
+  box-shadow:
+    0 1px 5px rgba(0, 0, 0, 0.12),
+    0 1px 2px rgba(0, 0, 0, 0.24);
+}
+
+.mat-datepicker-content .mat-calendar-arrow {
+  fill: rgb(var(--sys-color-text-primary)) !important;
+}
+
+.mat-date-range-input-wrapper {
+  // fix date input size contraint
+  max-width: calc(100%) !important;
+}
+
+.mat-date-range-input-inner::placeholder {
+  color: rgba(var(--sys-color-text-tertiary), 0.5) !important;
+}
+
+.mat-calendar-body-today {
+  border: 0 !important;
+  background-color: rgb(var(--sys-color-bg-brand-rest)) !important;
+}
+
+// fix material button prev and next behavior
+.mat-mdc-button-touch-target {
+  left: 0 !important;
+  width: auto !important;
+}

@@ -1,0 +1,62 @@
+<div class="relative flex flex-col flex-1 p-4">
+  <div class="flex justify-between items-center">
+    <ui-title [titleData]="title"></ui-title>
+    <div>
+      <ng-select
+        class="w-60"
+        [items]="otpBuildInstances()"
+        bindLabel="name"
+        bindValue="id"
+        [placeholder]="'otp.selectInstance' | translate"
+        (change)="onOtpInstanceChange($event)"
+      >
+      </ng-select>
+    </div>
+  </div>
+
+  <!-- Container for map and form -->
+  <div class="relative flex-1 overflow-hidden">
+    <!-- Map -->
+    <ui-trip-map
+      class="absolute inset-0 z-0"
+      [startCoords]="startCoords()"
+      [destinationCoords]="destinationCoords()"
+      (coordinatesSelected)="getAddressFromCoords($event)"
+      (startCoordsDragged)="handleStartDrag($event)"
+      (destinationCoordsDragged)="handleDestinationDrag($event)"
+      [centerMap]="centerMapCoords()"
+      [geometry]="tripGeometry()"
+    ></ui-trip-map>
+
+    <!-- Form -->
+    <div
+      class="absolute z-10 inset-4 w-72 bg-slate-50 bg-opacity-90 rounded shadow-lg p-3 flex flex-col gap-4"
+    >
+      <div class="pt-4 pb-4 pr-2 bg-white rounded shadow-md">
+        <ui-trip-form
+          [tripData]="tripData()"
+          [startOptions]="startOptions()"
+          [destinationOptions]="destinationOptions()"
+          [isLoadingStart]="isLoadingStart()"
+          [isLoadingDestination]="isLoadingDestination()"
+          (tripSubmitted)="searchTrip($event)"
+          (startSearch)="onStartSearch($event)"
+          (destinationSearch)="onDestinationSearch($event)"
+          (selectLocation)="handleSelectLocation($event)"
+        ></ui-trip-form>
+      </div>
+
+      <div
+        class="pt-4 pb-4 pr-2 bg-white rounded shadow-md h-full overflow-y-auto"
+      >
+        <ui-trip-itinerary
+          [itineraries]="itineraries"
+          [filteredItineraries]="filteredItineraries"
+          [isLoading]="loading"
+          (itinerarySelected)="onItinerarySelected($event)"
+          (modeSelected)="searchTripByMode($event)"
+        ></ui-trip-itinerary>
+      </div>
+    </div>
+  </div>
+</div>

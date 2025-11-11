@@ -1,0 +1,28 @@
+@if (status; as currentStatus) {
+<div
+  class="flex items-center justify-center gap-2 text-sm text-primary select-none flex-row font-semibold"
+>
+  @switch (currentStatus) { @case ('RUNNING') {
+  <div class="bg-green-100 text-green-700 px-3 py-1 rounded-md text-xs">
+    {{ 'otp.instances.status.RUNNING' | translate }}
+  </div>
+  } @case ('OFF') {
+  <div class="bg-red-100 text-gray-700 px-3 py-1 rounded-md text-xs">
+    {{ 'otp.instances.status.OFF' | translate }}
+  </div>
+  } @case ('PENDING') {
+  <div class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-md text-xs">
+    {{ 'otp.instances.status.PENDING' | translate }}
+  </div>
+  } @case ('FAILED') {
+  <div
+    class="bg-red-100 text-red-700 px-3 py-1 rounded-md text-xs"
+    (click)="onClick?.()"
+  >
+    {{ 'otp.instances.status.FAILED' | translate }}
+  </div>
+  } @default {
+  <div class="bg-gray-100 text-gray-700 px-3 py-1 rounded-md text-xs">---</div>
+  } }
+</div>
+}

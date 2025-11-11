@@ -1,0 +1,31 @@
+@use 'styles/tailwind-theme/main.scss';
+@use './styles/material.scss';
+@use './styles/xng-breadcrumb.scss';
+@use 'material-icons/iconfont/material-icons.scss';
+// ng-select
+@use '@ng-select/ng-select/themes/default.theme.css';
+@use './styles/ng-select.scss';
+// mat-datepicker
+@use './styles/mat-datepicker.scss';
+// toastr
+@use 'ngx-toastr/toastr';
+
+@use './styles/ng-matero.scss';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* You can add global styles to this file, and also import other style files */
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+}
+
+.mat-icon {
+  width: auto !important;
+  height: auto !important;
+}

@@ -1,0 +1,22 @@
+<div class="inline-flex w-auto min-w-full items-center justify-between gap-2">
+  <div class="flex items-center justify-start gap-3">
+    @if (icon()) {
+      <div
+        class="bg-brand-rest flex h-7 w-7 items-center justify-center rounded"
+      >
+        <mat-icon class="cardIcon text-onBrand">{{ icon() }}</mat-icon>
+      </div>
+    }
+    @if (title()) {
+      <div class="text-primary text-lg font-bold">{{ title() }}</div>
+    }
+  </div>
+  <ng-content></ng-content>
+  @if (isMorevert()) {
+    <div
+      class="flex h-7 w-7 cursor-pointer items-center justify-center align-middle"
+    >
+      <mat-icon class="cardIcon text-primary">more_vert</mat-icon>
+    </div>
+  }
+</div>

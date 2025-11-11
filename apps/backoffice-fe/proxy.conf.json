@@ -1,0 +1,14 @@
+{
+  "/**/api/**": {
+    "secure": false,
+    "target": "http://localhost:8081/",
+    "logLevel": "error",
+    "changeOrigin": true
+  },
+  "/api/**": {
+    "secure": false,
+    "target": "http://localhost:8081/",
+    "logLevel": "error",
+    "changeOrigin": true
+  }
+}

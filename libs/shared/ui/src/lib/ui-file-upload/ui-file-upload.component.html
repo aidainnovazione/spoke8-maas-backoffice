@@ -1,0 +1,33 @@
+<button
+  (click)="fileSelector.click()"
+  class="flex flex-col items-center justify-center rounded-xl border-2 gap-2 border-dashed border-brand bg-brand-lighter w-full p-4 h-80"
+>
+  <div class="flex flex-col items-center">
+    <mat-icon class="text-secondary text-6xl text-center">upload_file</mat-icon>
+    @if (!selectedFile()) {
+      <div class="text-secondary text-lg">
+        {{ 'dialog.chooseFileToUpload' | translate }}
+      </div>
+    }
+  </div>
+
+  @if (selectedFile(); as file) {
+    <div class="flex flex-col justify-center items-center gap-4">
+      <div class="text-brandDark text-lg font-semibold">{{ file.name }}</div>
+      <ui-button
+        icon="close"
+        btnStyle="text-red-400 border-red-400"
+        (click)="clearFile($event)"
+      >
+        {{ 'common.remove' | translate }}
+      </ui-button>
+    </div>
+  }
+</button>
+<input
+  #fileSelector
+  type="file"
+  [accept]="acceptedFormats()"
+  (change)="onFileSelected($event)"
+  hidden
+/>

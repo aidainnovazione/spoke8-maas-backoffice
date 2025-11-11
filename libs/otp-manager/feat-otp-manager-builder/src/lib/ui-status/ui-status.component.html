@@ -1,0 +1,39 @@
+@if (status; as currentStatus) {
+<div
+  class="flex items-center justify-center gap-2 text-sm text-primary select-none flex-row font-semibold"
+>
+  @switch (currentStatus) { @case ('COMPLETED') {
+  <div
+    class="bg-green-100 text-green-700 px-3 py-1 rounded-md text-xs"
+    (click)="onClick?.()"
+  >
+    {{ 'status.COMPLETED' | translate }}
+  </div>
+  } @case ('SCHEDULED') {
+  <div class="bg-blue-100 text-blue-700 px-3 py-1 rounded-md text-xs">
+    {{ 'status.SCHEDULED' | translate }}
+  </div>
+  } @case ('RUNNING') {
+  <div class="bg-teal-100 text-teal-700 px-3 py-1 rounded-md text-xs">
+    {{ 'status.RUNNING' | translate }}
+  </div>
+  } @case ('PENDING') {
+  <div class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-md text-xs">
+    {{ 'status.PENDING' | translate }}
+  </div>
+  } @case ('FAILED') {
+  <div
+    class="bg-red-100 text-red-700 px-3 py-1 rounded-md text-xs"
+    (click)="onClick?.()"
+  >
+    {{ 'status.FAILED' | translate }}
+  </div>
+  } @case ('STOPPED') {
+  <div class="bg-red-100 text-red-700 px-3 py-1 rounded-md text-xs">
+    {{ 'status.STOPPED' | translate }}
+  </div>
+  } @default {
+  <div class="bg-gray-100 text-gray-700 px-3 py-1 rounded-md text-xs">---</div>
+  } }
+</div>
+}

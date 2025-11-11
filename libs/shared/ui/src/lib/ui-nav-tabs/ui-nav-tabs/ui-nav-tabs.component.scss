@@ -1,0 +1,12 @@
+:host {
+  display: flex;
+  flex-direction: column;
+}
+
+.active {
+  border-color: rgb(var(--sys-color-text-brand));
+  color: rgb(var(--sys-color-text-primary));
+  top: 1px;
+  border-bottom-width: 1px;
+  font-weight: bold;
+}

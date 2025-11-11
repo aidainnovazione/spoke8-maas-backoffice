@@ -1,0 +1,17 @@
+<div
+  routerLinkActive
+  #rla="routerLinkActive"
+  [routerLink]="item().routerLink"
+  class="flex cursor-pointer flex-col items-center gap-1 px-1 py-2 2xl:flex-row 2xl:gap-3 2xl:p-3"
+  ngClass="{{ rla?.isActive ? 'currentTab' : 'defaultTab' }}"
+  [title]="item().name | translate"
+>
+  <mat-icon class="sidebarIcon select-none" [fontSet]="fontSet()">{{
+    item().icon
+  }}</mat-icon>
+  <div
+    class="w-full select-none truncate text-center text-xs 2xl:text-start 2xl:text-base"
+  >
+    {{ item().name | translate }}
+  </div>
+</div>

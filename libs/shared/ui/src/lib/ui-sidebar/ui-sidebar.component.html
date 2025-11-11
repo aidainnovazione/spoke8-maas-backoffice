@@ -1,0 +1,35 @@
+<div
+  class="border-secondary flex h-full w-16 flex-col items-start justify-between border-r 2xl:w-64"
+>
+  <!-- header -->
+  <ui-sidebar-header class="h-20 w-full" [logo]="logo()"></ui-sidebar-header>
+
+  <!-- separator -->
+  <div class="horizontal-separator min-h-[2px] w-full"></div>
+
+  <div class="flex h-full w-full flex-col overflow-auto">
+    <!-- item list -->
+    @for (section of sections(); track section.name; let last = $last) {
+    <div
+      class="border-secondary flex flex-col"
+      [ngClass]="{ 'border-b': !last }"
+    >
+      <div
+        class="text-tertiary w-full truncate pb-1.5 pt-2 text-center text-xs font-semibold 2xl:px-3 2xl:text-start 2xl:text-base"
+      >
+        {{ section.name | translate }}
+      </div>
+      @for (item of section.children; track item.name) {
+      <ui-sidebar-item [item]="item"></ui-sidebar-item>
+      }
+    </div>
+    }
+  </div>
+  <!-- separator -->
+  <div class="horizontal-separator min-h-[2px] w-full"></div>
+
+  <!-- footer -->
+  <ui-sidebar-footer class="w-full">
+    <ng-content></ng-content>
+  </ui-sidebar-footer>
+</div>

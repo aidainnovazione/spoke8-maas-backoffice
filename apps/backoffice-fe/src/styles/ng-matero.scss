@@ -1,0 +1,46 @@
+:root,
+.light {
+  --ng-matero-select-primary-text: rgb(var(--sys-color-text-primary));
+  --ng-matero-select-bg: rgb(var(--sys-color-bg-primary-rest));
+}
+
+.mtx-datetimepicker-content {
+  background: rgb(var(--sys-color-bg-primary-rest)) !important;
+  color: rgb(var(--sys-color-text-primary)) !important;
+  box-shadow:
+    0 1px 5px rgba(0, 0, 0, 0.12),
+    0 1px 2px rgba(0, 0, 0, 0.24) !important;
+}
+
+.mtx-clock-hand {
+  background: rgb(var(--sys-color-text-secondary)) !important;
+}
+
+.mtx-calendar-header-hour-minute-container {
+  display: flex;
+  flex-direction: row;
+}
+
+.mtx-calendar-header-hours,
+.mtx-calendar-header-minutes {
+  flex: 1;
+}
+
+.mtx-datetimepicker-toggle-default-icon {
+  color: rgb(var(--sys-color-text-secondary)) !important;
+}
+
+.mdc-icon-button {
+  width: auto !important;
+  height: auto !important;
+}
+
+.mdc-icon-button {
+  padding: 0 !important;
+}
+
+.mtx-datetimepicker-toggle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

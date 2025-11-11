@@ -1,0 +1,82 @@
+<div class="flex flex-col w-full h-full gap-2">
+  <div class="flex flex-row justify-between items-center gap-2">
+    <ui-searchbar
+      class="w-72"
+      (searchChange)="gridApi?.setGridOption('quickFilterText', $event)"
+    />
+    <div class="flex gap-2">
+      <ui-button
+        icon="refresh"
+        [label]="'common.refresh' | translate"
+        [isBtnDisabled]="isLoading()"
+        btnStyle="border-brand text-brand hover:bg-secondary-hover"
+        (click)="refreshInstances.emit()"
+      />
+      <ui-button
+        icon="add"
+        [label]="'common.add' | translate"
+        [isBtnDisabled]="isLoading()"
+        btnStyle="border-brand text-brand hover:bg-secondary-hover"
+        (click)="openInstanceModal()"
+      />
+    </div>
+  </div>
+  <div class="flex flex-1">
+    <ag-grid-angular
+      class="ag-theme-material w-full h-full"
+      [loading]="isLoading()"
+      [gridOptions]="gridOptions"
+      [rowData]="instances()"
+      (gridReady)="onGridReady($event)"
+    ></ag-grid-angular>
+  </div>
+</div>
+
+<ui-add-instance-modal
+  [build]="build()"
+  (instanceConfig)="confirmCreateInstance($event)"
+  (cancel)="closeInstanceModal()"
+  #instanceModal
+></ui-add-instance-modal>
+
+<ui-modal #deleteModal>
+  <div class="flex flex-col gap-4 rounded bg-primary-rest w-[500px]">
+    <div class="text-primary text-xl font-semibold">
+      {{ 'dialog.confirmDelete' | translate }}
+    </div>
+
+    <div class="text-primary">
+      {{
+        'otp.instances.confirmDeleteMessage'
+          | translate : { name: deleteModal.data()?.name }
+      }}
+    </div>
+
+    <!-- footer -->
+    <div class="flex items-center justify-end gap-4">
+      <ui-button
+        [btnStyle]="
+          'rounded border-0 p-2 font-semibold text-brand bg-primary-rest'
+        "
+        (click)="cancelDelete()"
+      >
+        {{ 'common.cancel' | translate }}
+      </ui-button>
+      <ui-button
+        icon="delete"
+        [btnStyle]="
+          'rounded border-0 p-2 font-semibold text-white bg-red-600 hover:bg-red-700'
+        "
+        (click)="confirmDelete(deleteModal.data())"
+      >
+        {{ 'common.delete' | translate }}
+      </ui-button>
+    </div>
+  </div>
+</ui-modal>
+
+<ui-status-modal
+  #invalidModal
+  [logs]="selectedInstanceLogs"
+  [status]="selectedInstanceStatus"
+></ui-status-modal>

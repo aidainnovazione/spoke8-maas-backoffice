@@ -1,0 +1,45 @@
+<div
+  class="bg-primary-rest text-primary border-secondary flex select-none flex-col gap-1 rounded border p-1 shadow md:gap-2 md:p-2"
+  [ngClass]="isLegendVisible ? 'opacity-100' : 'opacity-75'"
+>
+  <!-- title -->
+  <div class="flex flex-row items-center justify-between gap-2">
+    <div
+      class="text-sm md:text-base"
+      [ngClass]="
+        isLegendVisible
+          ? 'text-primary font-semibold'
+          : 'text-tertiary font-medium'
+      "
+    >
+      {{ 'common.legend' | translate }}
+    </div>
+    <button
+      (click)="isLegendVisible = !isLegendVisible"
+      [ngClass]="isLegendVisible ? 'text-primary' : 'text-tertiary'"
+      class="hover:bg-brand-rest flex h-6 w-6 items-center justify-center rounded hover:bg-opacity-10"
+    >
+      <mat-icon class="legendIcon">{{
+        isLegendVisible ? 'visibility_off' : 'visibility'
+      }}</mat-icon>
+    </button>
+  </div>
+  <!-- legend entries -->
+  <div
+    class="flex flex-col gap-1 md:gap-2"
+    [ngClass]="isLegendVisible ? '' : 'hidden'"
+  >
+    @for (legendEntry of legendEntries(); track $index) {
+      <div class="flex flex-row items-center gap-2">
+        <mat-icon
+          class="legendIcon cursor-default"
+          [ngClass]="legendEntry.colorClass"
+          >stop</mat-icon
+        >
+        <div class="text-sm md:text-base">
+          {{ legendEntry.text | translate }}
+        </div>
+      </div>
+    }
+  </div>
+</div>

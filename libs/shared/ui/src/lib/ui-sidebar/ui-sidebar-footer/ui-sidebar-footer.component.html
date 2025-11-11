@@ -1,0 +1,56 @@
+<div
+  class="text-primary flex w-full flex-col items-center justify-center 2xl:items-start 2xl:justify-start"
+>
+  <!-- settings button -->
+  <div
+    class="flex w-full cursor-pointer flex-col items-center gap-1 px-1 py-2 2xl:flex-row 2xl:gap-3 2xl:p-3"
+    mat-button
+    [matMenuTriggerFor]="settings"
+  >
+    <mat-icon fontSet="material-icons-outlined" class="settings-icon"
+      >settings_outline</mat-icon
+    >
+    <div
+      class="text-tertiary select-none truncate text-center text-xs 2xl:text-sm"
+    >
+      {{ 'common.settings' | translate }}
+    </div>
+  </div>
+
+  <!-- content -->
+  <div class="w-full border-none">
+    <ng-content></ng-content>
+  </div>
+</div>
+<!-- mat menu -->
+<mat-menu
+  #settings="matMenu"
+  yPosition="above"
+  xPosition="before"
+  class="text-primary"
+>
+  <button mat-menu-item [matMenuTriggerFor]="language">
+    {{ 'common.language' | translate }}
+  </button>
+  <button mat-menu-item [matMenuTriggerFor]="theme">
+    {{ 'common.theme' | translate }}
+  </button>
+</mat-menu>
+
+<!-- language selection -->
+<mat-menu #language="matMenu">
+  @for (lang of languages; track $index) {
+  <button mat-menu-item (click)="changeLanguage(lang)">
+    {{ lang | translate }}
+  </button>
+  }
+</mat-menu>
+
+<!-- theme selection -->
+<mat-menu #theme="matMenu">
+  @for (theme of themes; track theme.id) {
+  <button mat-menu-item (click)="changeTheme(theme.id)">
+    {{ theme.name | translate }}
+  </button>
+  }
+</mat-menu>

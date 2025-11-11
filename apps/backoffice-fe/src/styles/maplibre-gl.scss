@@ -1,0 +1,66 @@
+@use './node_modules/maplibre-gl/dist/maplibre-gl.css';
+
+:root,
+.light {
+  --ng-bin-not-empty-icon-bg-color: var(--ref-palette-bin-red);
+  --ng-bin-empty-no-weight-icon-bg-color: var(--ref-palette-bin-orange);
+  --ng-bin-empty-icon-bg-color: var(--ref-palette-bin-green);
+  --ng-bin-not-registered-icon-bg-color: var(--ref-palette-bin-gray);
+  --ng-bin-wrong-tag-icon-bg-color: var(--ref-palette-bin-black);
+
+  --ng-bin-plastic-icon-bg-color: var(--ref-palette-bin-gray);
+  --ng-bin-paper-icon-bg-color: var(--ref-palette-bin-yellow);
+  --ng-bin-glass-icon-bg-color: var(--ref-palette-bin-blue);
+  --ng-bin-rsu-icon-bg-color: var(--ref-palette-bin-green);
+  --ng-bin-organic-icon-bg-color: var(--ref-palette-bin-brown);
+  --ng-bin-other-icon-bg-color: var(--ref-palette-bin-black);
+}
+
+.bin-not-empty {
+  color: rgb(var(--ng-bin-not-empty-icon-bg-color)) !important;
+}
+
+.bin-empty-no-weight {
+  color: rgb(var(--ng-bin-empty-no-weight-icon-bg-color)) !important;
+}
+
+.bin-empty {
+  color: rgb(var(--ng-bin-empty-icon-bg-color)) !important;
+}
+
+.bin-not-registered {
+  color: rgb(var(--ng-bin-not-registered-icon-bg-color)) !important;
+}
+
+.bin-wrong-tag {
+  color: rgb(var(--ng-bin-wrong-tag-icon-bg-color)) !important;
+}
+
+/* Bin Type */
+.bin-plastic {
+  color: rgb(var(--ng-bin-plastic-icon-bg-color)) !important;
+}
+.bin-paper {
+  color: rgb(var(--ng-bin-paper-icon-bg-color)) !important;
+}
+.bin-glass {
+  color: rgb(var(--ng-bin-glass-icon-bg-color)) !important;
+}
+.bin-rsu {
+  color: rgb(var(--ng-bin-rsu-icon-bg-color)) !important;
+}
+.bin-organic {
+  color: rgb(var(--ng-bin-organic-icon-bg-color)) !important;
+}
+.bin-other {
+  color: rgb(var(--ng-bin-other-icon-bg-color)) !important;
+}
+
+.maplibregl-popup-content {
+  background-color: rgb(var(--sys-color-bg-primary-rest)) !important;
+  padding: 0 !important;
+}
+
+.maplibregl-popup-tip {
+  border-top-color: rgb(var(--sys-color-bg-secondary-rest)) !important;
+}

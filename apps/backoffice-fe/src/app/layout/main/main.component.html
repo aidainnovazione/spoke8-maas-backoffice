@@ -1,0 +1,43 @@
+<div class="bg-secondary-rest flex max-w-full flex-1 flex-row">
+  <!-- Sidebar -->
+  <ui-sidebar [sections]="sideBarSections" [logo]="logoUrl">
+    <ui-profile
+      class="flex min-h-[20px] w-full"
+      [username]="username"
+      (logout)="logout()"
+    >
+      <button
+        [matMenuTriggerFor]="versionMenu"
+        (click)="$event.stopPropagation()"
+        tabindex="0"
+        class="text-tertiary line-clamp-1 w-full cursor-pointer text-center text-xs font-normal hover:underline 2xl:text-start"
+      >
+        {{ 'v' + appVersion()?.version }}
+      </button>
+      <!-- version menu -->
+      <mat-menu
+        #versionMenu="matMenu"
+        yPosition="above"
+        xPosition="before"
+        class="bg-primary-rest"
+      >
+        <div class="text-primary flex flex-col gap-1 px-2 py-1">
+          <div class="flex flex-row justify-between gap-2">
+            <div class="text-tertiary text-sm">UI</div>
+            <div class="text-sm">{{ appVersion()?.version }}</div>
+          </div>
+          <div class="flex flex-row justify-between gap-2">
+            <div class="text-tertiary text-sm">Hardware Hub</div>
+          </div>
+          <div class="flex flex-row justify-between gap-2">
+            <div class="text-tertiary text-sm">Rule Engine</div>
+          </div>
+        </div>
+      </mat-menu>
+    </ui-profile>
+  </ui-sidebar>
+
+  <div class="flex flex-1 flex-col overflow-auto">
+    <router-outlet></router-outlet>
+  </div>
+</div>

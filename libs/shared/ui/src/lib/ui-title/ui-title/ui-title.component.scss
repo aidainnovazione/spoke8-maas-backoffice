@@ -1,0 +1,7 @@
+:host {
+  @apply flex h-14 min-h-[70px] w-full lg:h-[100px] 2xl:h-[120px] 2xl:min-h-[120px];
+}
+
+.titleIcon {
+  @apply h-4 w-4 min-w-[16px] text-lg leading-4 2xl:h-6 2xl:w-6 2xl:min-w-[24px] 2xl:text-2xl 2xl:leading-6;
+}

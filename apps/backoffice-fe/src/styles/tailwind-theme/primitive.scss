@@ -1,0 +1,68 @@
+// Primitive tokens, should be referenced only by system tokens
+
+:root {
+  --ref-palette-brand-10: 19, 26, 37;
+  --ref-palette-brand-20: 16, 35, 66;
+  --ref-palette-brand-30: 12, 52, 115;
+  --ref-palette-brand-40: 6, 74, 183;
+  --ref-palette-brand-50: 3, 87, 221;
+  --ref-palette-brand-60: 0, 98, 255; // brand main color
+  --ref-palette-brand-70: 117, 170, 255;
+  --ref-palette-brand-80: 179, 208, 255;
+  --ref-palette-brand-90: 199, 220, 255;
+  --ref-palette-brand-100: 229, 240, 255;
+  --ref-palette-brand-110: 240, 246, 255;
+
+  --ref-palette-gray-0: 0, 0, 0; // black
+  --ref-palette-gray-2: 5, 5, 5;
+  --ref-palette-gray-4: 10, 10, 10;
+  --ref-palette-gray-6: 15, 15, 15;
+  --ref-palette-gray-8: 20, 20, 20;
+  --ref-palette-gray-10: 26, 26, 26;
+  --ref-palette-gray-12: 31, 31, 31;
+  --ref-palette-gray-14: 36, 36, 36;
+  --ref-palette-gray-16: 41, 41, 41;
+  --ref-palette-gray-18: 46, 46, 46;
+  --ref-palette-gray-20: 51, 51, 51;
+  --ref-palette-gray-22: 56, 56, 56;
+  --ref-palette-gray-24: 61, 61, 61;
+  --ref-palette-gray-26: 66, 66, 66;
+  --ref-palette-gray-28: 71, 71, 71;
+  --ref-palette-gray-30: 77, 77, 77;
+  --ref-palette-gray-40: 102, 102, 102;
+  --ref-palette-gray-50: 128, 128, 128;
+  --ref-palette-gray-60: 153, 153, 153;
+  --ref-palette-gray-70: 179, 179, 179;
+  --ref-palette-gray-72: 184, 184, 184;
+  --ref-palette-gray-74: 189, 189, 189;
+  --ref-palette-gray-76: 194, 194, 194;
+  --ref-palette-gray-78: 199, 199, 199;
+  --ref-palette-gray-80: 204, 204, 204;
+  --ref-palette-gray-82: 209, 209, 209;
+  --ref-palette-gray-84: 214, 214, 214;
+  --ref-palette-gray-86: 219, 219, 219;
+  --ref-palette-gray-88: 224, 224, 224;
+  --ref-palette-gray-90: 230, 230, 230;
+  --ref-palette-gray-92: 235, 235, 235;
+  --ref-palette-gray-94: 240, 240, 240;
+  --ref-palette-gray-96: 245, 245, 245;
+  --ref-palette-gray-98: 250, 250, 250;
+  --ref-palette-gray-100: 255, 255, 255; // white
+
+  // map colors
+  --ref-palette-bin-red: 210, 52, 25;
+  --ref-palette-bin-orange: 255, 155, 41;
+  --ref-palette-bin-blue: 0, 98, 255;
+  --ref-palette-bin-green: 101, 199, 40;
+  --ref-palette-bin-black: 0, 0, 0;
+  --ref-palette-bin-brown: 139, 69, 19;
+  --ref-palette-bin-yellow: 255, 206, 9;
+  --ref-palette-bin-gray: 224, 224, 224;
+
+  // red to yellow gradient
+  --ref-palette-red-yellow-40: 210, 52, 25;
+  --ref-palette-red-yellow-31: 241, 104, 0;
+  --ref-palette-red-yellow-22: 255, 156, 0;
+  --ref-palette-red-yellow-13: 255, 206, 9;
+  --ref-palette-red-yellow-04: 255, 249, 77;
+}

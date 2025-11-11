@@ -1,0 +1,21 @@
+<div
+  class="text-primary border-secondary relative flex h-7 w-full items-center justify-start gap-2 overflow-hidden rounded-md border shadow-none"
+  (click)="$event.stopPropagation()"
+>
+  <mat-icon
+    class="text-primary pointer-events-none absolute left-2 h-5 opacity-30"
+    >search</mat-icon
+  >
+  <input
+    class="text-primary bg-primary-rest border-b-primary peer flex h-full flex-1 rounded-md indent-9 text-sm font-normal outline-none"
+    type="text"
+    placeholder="{{ 'common.search' | translate }}..."
+    [formControl]="searchControl()"
+  />
+  <div class="peer-focus:bg-brand-rest absolute bottom-0 h-0.5 w-full"></div>
+  <mat-icon
+    class="absolute right-2 h-[18px] cursor-pointer opacity-30 hover:opacity-70"
+    (click)="onClearSearch()"
+    >close</mat-icon
+  >
+</div>

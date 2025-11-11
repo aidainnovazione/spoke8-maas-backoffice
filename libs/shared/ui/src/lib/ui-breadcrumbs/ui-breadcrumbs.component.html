@@ -1,0 +1,60 @@
+<xng-breadcrumb
+  separator=">"
+  class="flex flex-1 flex-row items-center overflow-auto px-2 align-middle"
+>
+  <ng-container
+    *xngBreadcrumbItem="let breadcrumb; let info = info"
+    class="h-full"
+  >
+    <div class="breadcrumb flex h-full flex-row text-base font-semibold">
+      @if (
+        info && (info | searchExactlyBy: breadcrumb : 'name')?.[0];
+        as currentBreadcrumb
+      ) {
+        <!-- If it is a dropdown breadcrumb -->
+        <button
+          class="flex h-full flex-1 cursor-pointer flex-row items-center justify-center gap-1 px-3 py-2.5"
+          mat-button
+          [matMenuTriggerFor]="dropdown"
+          (click)="menuClick($event)"
+        >
+          <div class="text-brand text-center text-base">
+            {{ currentBreadcrumb.name }}
+          </div>
+          <mat-icon class="text-brand">arrow_drop_down</mat-icon>
+        </button>
+
+        <!-- menu-->
+        <mat-menu
+          #dropdown="matMenu"
+          yPosition="below"
+          xPosition="after"
+          class="text-primary w-52"
+        >
+          <!-- searchbar -->
+          <div class="p-1">
+            <ui-searchbar [searchControl]="searchControl"></ui-searchbar>
+          </div>
+          <!-- menu rows -->
+          @for (
+            i of info | searchBy: searchControl.value || '' : 'name';
+            track $index
+          ) {
+            <button
+              mat-menu-item
+              (click)="menuElementClick(currentBreadcrumb.name, i.name)"
+              [disabled]="currentBreadcrumb.name === i.name"
+            >
+              {{ i.name }}
+            </button>
+          }
+        </mat-menu>
+      } @else {
+        <!-- If it is a normal breadcrumb -->
+        <div class="flex h-full flex-1 px-3 py-2.5">
+          {{ breadcrumb | translate }}
+        </div>
+      }
+    </div>
+  </ng-container>
+</xng-breadcrumb>

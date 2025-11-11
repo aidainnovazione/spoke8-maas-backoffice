@@ -1,0 +1,32 @@
+<!-- header -->
+<div class="flex flex-col gap-4 rounded bg-primary-rest w-[600px]">
+  <div class="text-primary text-xl font-semibold">
+    {{ 'dialog.uploadDocument' | translate }}
+  </div>
+
+  <div class="flex flex-1">
+    <ui-file-upload
+      (chosenFile)="this.selectedFile = $event"
+      class="w-full"
+    ></ui-file-upload>
+  </div>
+
+  <!-- footer -->
+  <div class="flex items-center justify-end gap-4">
+    <ui-button
+      [btnStyle]="
+        'rounded border-0 p-2 font-semibold text-brand bg-primary-rest'
+      "
+      (click)="cancelClick.emit()"
+    >
+      {{ 'common.cancel' | translate }}
+    </ui-button>
+    <ui-button
+      icon="check"
+      [btnStyle]="'rounded border-0 p-2 font-semibold text-white bg-brand-rest'"
+      (click)="saveClick.emit(this.selectedFile)"
+    >
+      {{ 'common.save' | translate }}
+    </ui-button>
+  </div>
+</div>

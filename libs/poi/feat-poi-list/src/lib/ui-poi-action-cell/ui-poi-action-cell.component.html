@@ -1,0 +1,30 @@
+<div
+  class="flex gap-2 items-center justify-center h-full"
+  style="padding-top: 8px"
+>
+  @if (isEditing) {
+  <!-- Modalità editing: save + cancel -->
+  <mat-icon
+    class="cursor-pointer hover:opacity-80 text-lg w-[18px] h-[18px] leading-[18px] text-brand"
+    (click)="onSave()"
+    >save</mat-icon
+  >
+  <mat-icon
+    class="cursor-pointer hover:opacity-80 text-lg w-[18px] h-[18px] leading-[18px]"
+    (click)="onCancel()"
+    >cancel</mat-icon
+  >
+  } @else {
+  <!-- Modalità normale: edit + delete -->
+  <mat-icon
+    class="cursor-pointer hover:opacity-80 text-lg w-[18px] h-[18px] leading-[18px]"
+    (click)="onEdit()"
+    >edit</mat-icon
+  >
+  <mat-icon
+    class="cursor-pointer hover:opacity-80 text-lg w-[18px] h-[18px] leading-[18px] text-red-500"
+    (click)="onDelete()"
+    >delete</mat-icon
+  >
+  }
+</div>

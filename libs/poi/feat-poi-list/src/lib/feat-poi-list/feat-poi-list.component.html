@@ -1,0 +1,23 @@
+<div class="flex flex-col h-full p-4">
+  <h2 class="text-2xl font-semibold mb-4">{{ 'poi.pois' | translate }}</h2>
+
+  <div class="flex-grow h-[calc(100%-60px)]">
+    <ui-poi-table
+      [pois]="poiList()"
+      [isLoading]="isLoading()"
+      (uploadFileClick)="onUploadFile()"
+      (editPoi)="onUpdatePoi($event)"
+      (deletePoi)="onDeletePoi($event)"
+      (newPoi)="createPoi($event)"
+      (refreshClick)="loadListPois()"
+    ></ui-poi-table>
+  </div>
+</div>
+
+<!-- Modal per l'upload del file -->
+<ui-modal #uploadModal>
+  <ui-upload-form
+    (saveClick)="onFileUploaded($event)"
+    (cancelClick)="onUploadCancel()"
+  />
+</ui-modal>

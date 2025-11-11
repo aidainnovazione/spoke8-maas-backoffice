@@ -1,0 +1,18 @@
+<ui-modal #modal>
+  <div class="flex flex-col gap-4 rounded bg-primary-rest w-[500px]">
+    <div class="text-primary text-xl font-semibold">
+      {{ 'otp.sources.invalidModal' | translate }}
+    </div>
+
+    <div class="text-primary">
+      {{ 'otp.sources.invalidMessage' | translate }}
+    </div>
+  </div>
+  <div class="flex items-center justify-end gap-4">
+    <ui-button
+      [label]="'common.close'"
+      btnStyle="border-secondary text-primary"
+      (click)="closeModal()"
+    ></ui-button>
+  </div>
+</ui-modal>

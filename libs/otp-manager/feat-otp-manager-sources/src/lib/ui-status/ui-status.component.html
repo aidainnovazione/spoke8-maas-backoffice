@@ -1,0 +1,20 @@
+@if (status; as currentStatus) {
+<div
+  class="flex items-center justify-center gap-2 text-sm text-primary select-none flex-row font-semibold"
+>
+  @switch (currentStatus) { @case ('VALID') {
+  <div class="bg-green-100 text-green-700 px-3 py-1 rounded-md text-xs">
+    {{ 'otp.sources.status.VALID' | translate }}
+  </div>
+  } @case ('INVALID') {
+  <div
+    class="bg-red-100 text-red-700 px-3 py-1 rounded-md text-xs"
+    (click)="onClick?.()"
+  >
+    {{ 'otp.sources.status.INVALID' | translate }}
+  </div>
+  } @default {
+  <div class="bg-gray-100 text-gray-700 px-3 py-1 rounded-md text-xs">---</div>
+  } }
+</div>
+}

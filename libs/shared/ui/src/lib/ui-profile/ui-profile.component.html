@@ -1,0 +1,40 @@
+<!-- profile -->
+<div
+  class="flex w-full max-w-full cursor-pointer flex-col items-center gap-1 px-1 py-0 2xl:flex-row 2xl:gap-3 2xl:p-3 2xl:py-2"
+  mat-button
+  [matMenuTriggerFor]="menu"
+>
+  <!-- profile icon -->
+  <div
+    class="bg-secondary-selected flex h-7 min-h-[28px] w-7 min-w-[28px] cursor-pointer items-center justify-center rounded-full"
+  >
+    <div class="text-sm font-bold">
+      {{ nameInitials() }}
+    </div>
+  </div>
+
+  <!-- text -->
+  <div class="flex w-full min-w-0 flex-col items-start justify-center gap-1">
+    <div
+      class="text-primary w-full max-w-full truncate text-center text-xs font-semibold 2xl:text-start 2xl:text-sm"
+    >
+      {{ username() }}
+    </div>
+    <ng-content></ng-content>
+  </div>
+
+  <!-- icon more -->
+  <div class="text-primary hidden items-center 2xl:flex">
+    <mat-icon>more_vert</mat-icon>
+  </div>
+</div>
+
+<!-- material menu -->
+<mat-menu
+  #menu="matMenu"
+  yPosition="above"
+  xPosition="before"
+  class="bg-primary-rest"
+>
+  <button mat-menu-item (click)="logout.emit(true)">Logout</button>
+</mat-menu>

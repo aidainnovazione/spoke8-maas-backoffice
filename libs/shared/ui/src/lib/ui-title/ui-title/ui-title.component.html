@@ -1,0 +1,41 @@
+<div class="flex flex-1 flex-row gap-4 px-8">
+  <!-- left side -->
+  @if (titleData(); as titleData) {
+  <div class="flex flex-1 flex-row items-center justify-center gap-6 py-1">
+    <!-- icon -->
+    <div
+      class="bg-brand-rest flex h-6 w-6 items-center justify-center rounded 2xl:h-9 2xl:w-9"
+    >
+      <mat-icon class="text-onBrand titleIcon" [fontSet]="fontSet()">{{
+        titleData.icon
+      }}</mat-icon>
+    </div>
+
+    <!-- header -->
+    <div class="flex flex-1 flex-col gap-1 overflow-hidden">
+      <!-- title -->
+      <div
+        class="text-primary line-clamp-1 w-full select-none text-lg font-semibold 2xl:text-2xl"
+        [title]="titleData.title || '' | translate"
+      >
+        {{ titleData.title || '' | translate }}
+      </div>
+      <!-- subtitle -->
+      <div
+        class="text-tertiary line-clamp-1 w-full select-none text-base font-medium 2xl:text-lg"
+        [title]="titleData.subtitle || '' | translate"
+      >
+        {{ titleData.subtitle || '' | translate }}
+      </div>
+    </div>
+  </div>
+  }
+
+  <!-- right side -->
+  <div class="flex w-auto flex-row items-center justify-center gap-4">
+    <!-- separator -->
+    <div class="vertical-separator togglable-separator h-full w-0.5"></div>
+    <!-- content (should be only buttons) -->
+    <ng-content></ng-content>
+  </div>
+</div>

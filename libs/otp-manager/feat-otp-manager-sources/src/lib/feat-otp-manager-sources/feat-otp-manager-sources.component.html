@@ -1,0 +1,18 @@
+<div class="relative flex flex-col flex-1 p-4 gap-4">
+  <div class="text-primary text-lg font-semibold">
+    {{ 'otp.sources.table' | translate }}
+  </div>
+
+  <!-- Sources table -->
+  <div class="w-full h-full">
+    <ui-table-sources-list
+      [transitFeeds]="transitFeeds()"
+      (newTransitFeed)="createTransitFeed($event)"
+      (editTransitFeed)="updateTransitFeed($event)"
+      (deleteTransitFeed)="deleteTransitFeed($event.id!)"
+      (newTransitFeedFile)="uploadTransitFeedFile($event)"
+      [isLoading]="isLoading()"
+      (refreshClick)="loadTransitFeeds()"
+    ></ui-table-sources-list>
+  </div>
+</div>

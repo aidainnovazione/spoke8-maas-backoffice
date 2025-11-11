@@ -1,0 +1,84 @@
+<div class="flex flex-col w-full h-full gap-2">
+  <div class="flex flex-row justify-between items-center gap-2 mb-2">
+    <ui-searchbar
+      class="w-72"
+      (searchChange)="gridApi?.setGridOption('quickFilterText', $event)"
+    />
+
+    <!-- Pulsante Upload File -->
+    <div class="flex gap-2">
+      <ui-button
+        [label]="'common.refresh' | translate"
+        icon="refresh"
+        btnStyle="bg-brand text-brand border-brand"
+        (click)="refreshClick.emit()"
+      />
+      <ui-button
+        [label]="'common.add' | translate"
+        icon="add"
+        btnStyle="bg-brand text-brand border-brand"
+        (click)="openAddModal()"
+      />
+      <ui-button
+        [label]="'common.uploadFile' | translate"
+        icon="upload"
+        btnStyle="bg-brand text-brand border-brand"
+        (click)="onUploadFile()"
+      />
+    </div>
+  </div>
+  <div class="flex flex-1">
+    <ag-grid-angular
+      class="ag-theme-material w-full h-full"
+      [rowData]="pois()"
+      [loading]="isLoading()"
+      [gridOptions]="gridOptions"
+      [columnDefs]="cols"
+      (gridReady)="onGridReady($event)"
+      [editType]="editType"
+    />
+  </div>
+</div>
+
+<!-- Modal per conferma cancellazione -->
+<ui-modal #deleteModal>
+  <div class="flex flex-col gap-4 rounded bg-primary-rest w-[500px]">
+    <div class="text-primary text-xl font-semibold">
+      {{ 'dialog.confirmDelete' | translate }}
+    </div>
+
+    <div class="text-primary">
+      {{
+        'dialog.confirmDeleteMessage'
+          | translate : { name: deleteModal.data()?.name }
+      }}
+    </div>
+
+    <!-- footer -->
+    <div class="flex items-center justify-end gap-4">
+      <ui-button
+        [btnStyle]="
+          'rounded border-0 p-2 font-semibold text-brand bg-primary-rest'
+        "
+        (click)="cancelDelete()"
+      >
+        {{ 'common.cancel' | translate }}
+      </ui-button>
+      <ui-button
+        icon="delete"
+        [btnStyle]="
+          'rounded border-0 p-2 font-semibold text-white bg-red-600 hover:bg-red-700'
+        "
+        (click)="confirmDelete(deleteModal.data())"
+      >
+        {{ 'common.delete' | translate }}
+      </ui-button>
+    </div>
+  </div>
+</ui-modal>
+
+<ui-add-poi-modal
+  #addModal
+  (cancel)="cancelAdd()"
+  (newPoi)="saveNewPoi($event)"
+></ui-add-poi-modal>

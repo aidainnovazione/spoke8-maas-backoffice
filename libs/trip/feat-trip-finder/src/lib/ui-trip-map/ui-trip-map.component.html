@@ -1,0 +1,65 @@
+<mgl-map
+  [style]="mapStyleJson()"
+  [zoom]="[13]"
+  [center]="[startCoords()?.lon || 14.781, startCoords()?.lat || 41.129]"
+  class="w-full h-full"
+  (mapClick)="onMapClick($event)"
+  [canvasContextAttributes]="{ preserveDrawingBuffer: true }"
+>
+  <!-- Marker Point -->
+  @if(startCoords(); as startCoords){
+  <mgl-marker
+    [lngLat]="[startCoords.lon, startCoords.lat]"
+    [color]="'green'"
+    [draggable]="true"
+    (markerDragEnd)="onMarkerDragEnd('start', $event)"
+  ></mgl-marker>
+  } @if(destinationCoords(); as destCoords){
+  <mgl-marker
+    [lngLat]="[destCoords.lon, destCoords.lat]"
+    [color]="'red'"
+    [draggable]="true"
+    (markerDragEnd)="onMarkerDragEnd('destination', $event)"
+  ></mgl-marker>
+  }
+  <!-- Route Line -->
+  @if(geometry(); as geometryData){
+  <mgl-geojson-source
+    id="routeSource"
+    [data]="geometryData"
+  ></mgl-geojson-source>
+  <!-- WALK layer: dashed gray line -->
+  <mgl-layer
+    id="route-walk"
+    type="line"
+    [source]="'routeSource'"
+    [filter]="['==', ['get', 'mode'], 'WALK']"
+    [paint]="{
+      'line-color': '#007bff',
+      'line-width': 6,
+      'line-dasharray': [1, 1]
+    }"
+  ></mgl-layer>
+  <!-- Other modes: solid blue -->
+  <mgl-layer
+    id="route-transit"
+    type="line"
+    [source]="'routeSource'"
+    [filter]="['!=', ['get', 'mode'], 'WALK']"
+    [paint]="{
+      'line-color': [
+        'match',
+        ['get', 'mode'],
+        'RAIL',
+        '#dc3545',
+        'SUBWAY',
+        '#dc3545',
+        'FUNICULAR',
+        '#dc3545',
+        '#007bff'
+      ],
+      'line-width': 6
+    }"
+  ></mgl-layer>
+  }
+</mgl-map>

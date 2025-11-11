@@ -1,0 +1,54 @@
+# This is an example .goreleaser.yml file with some sensible defaults.
+# Make sure to check the documentation at https://goreleaser.com
+dist: dist
+before:
+  hooks:
+    - make ui
+
+builds:
+  - id: backoffice
+    main: ./cmd/
+    dir: apps/backoffice-be
+    ldflags:
+      - -X main.Version={{.Version}}
+    binary: backoffice/backoffice
+    flags:
+      - -trimpath
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - windows
+    goarch:
+      - amd64
+dockers:
+  - id: backoffice-docker
+    goos: linux
+    goarch: amd64
+    dockerfile: apps/backoffice-be/docker/Dockerfile
+    ids:
+      - backoffice
+    extra_files:
+      - apps/backoffice-be/docker/res
+      - apps/backoffice-be/docker/assets
+      - build/backoffice-fe
+    skip_push: false
+    push_flags:
+      - --tls-verify=false
+    image_templates:
+      - ai-artifactory.westeurope.cloudapp.azure.com:{{ if not (contains .Version "dev") }}18081{{else}}18080{{end}}/maas/backoffice:{{ .Version }}
+
+checksum:
+  name_template: "checksums.txt"
+# snapshot:
+#   name_template: '{{ incpatch .Version }}-next'
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+
+release:
+  mode: keep-existing
+  disable: true

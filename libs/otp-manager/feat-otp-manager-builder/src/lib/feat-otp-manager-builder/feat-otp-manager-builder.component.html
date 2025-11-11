@@ -1,0 +1,20 @@
+<div class="relative flex flex-col flex-1 p-4 gap-4">
+  <div class="text-primary text-lg font-semibold">
+    {{ 'otp.build.table' | translate }}
+  </div>
+
+  <!-- Build table -->
+  <div class="w-full h-full">
+    <ui-table-build
+      [builds]="builds()"
+      [transitFeeds]="transitFeeds()"
+      [isLoading]="isLoading()"
+      (refreshClick)="loadBuilds()"
+      (createBuild)="createBuild($event)"
+      (editBuild)="updateBuild($event)"
+      (deleteBuild)="deleteBuild($event.id!)"
+      (startBuildClick)="startBuild($event)"
+      (stopBuildClick)="stopBuild($event)"
+    ></ui-table-build>
+  </div>
+</div>

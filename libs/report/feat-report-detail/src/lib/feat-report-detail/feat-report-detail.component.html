@@ -1,0 +1,207 @@
+<div class="p-4 md:p-6 min-h-screen bg-gray-50">
+  <!-- Stats Cards Row -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
+    <!-- CO2 Card -->
+    <div class="bg-blue-50 rounded-lg shadow-sm border p-6">
+      <div class="text-2xl font-bold text-gray-900 mb-1">
+        {{ reportStats.co2 }}
+      </div>
+      <div class="text-sm text-gray-600">
+        {{ reportStats.co2Label | translate }}
+      </div>
+    </div>
+
+    <!-- Km Card -->
+    <div class="bg-blue-50 rounded-lg shadow-sm border p-6">
+      <div class="text-2xl font-bold text-gray-900 mb-1">
+        {{ reportStats.km }}
+      </div>
+      <div class="text-sm text-gray-600">
+        {{ reportStats.kmLabel | translate }}
+      </div>
+    </div>
+
+    <!-- Viaggi Card -->
+    <div class="bg-blue-50 rounded-lg shadow-sm border p-6">
+      <div class="text-2xl font-bold text-gray-900 mb-1">
+        {{ reportStats.viaggi }}
+      </div>
+      <div class="text-sm text-gray-600">
+        {{ reportStats.viaggiLabel | translate }}
+      </div>
+    </div>
+
+    <!-- Media Viaggi Card -->
+    <div class="bg-blue-50 rounded-lg shadow-sm border p-6">
+      <div class="text-2xl font-bold text-gray-900 mb-1">
+        {{ reportStats.mediaViaggi }}
+      </div>
+      <div class="text-sm text-gray-600">
+        {{ reportStats.mediaViaggiLabel | translate }}
+      </div>
+    </div>
+
+    <!-- Tempo Medio Card -->
+    <div class="bg-blue-50 rounded-lg shadow-sm border p-6">
+      <div class="text-2xl font-bold text-gray-900 mb-1">
+        {{ reportStats.tempoMedio }}
+      </div>
+      <div class="text-sm text-gray-600">
+        {{ reportStats.tempoMedioLabel | translate }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Section: Mappa + Grafico -->
+  <div class="grid grid-cols-1 xl:grid-cols-5 gap-6">
+    <!-- Sezione Mappa -->
+    <div class="xl:col-span-2 bg-white rounded-lg shadow-sm border p-3">
+      <h2 class="text-lg font-semibold text-gray-900 mb-4">
+        {{ 'report.commonRoute' | translate }}
+      </h2>
+      <!-- Lista POI con linea continua tra loro -->
+      <div class="mb-4 ml-4">
+        <!-- Loading state -->
+        @if (loading()) {
+        <div class="flex items-center gap-2 text-sm text-gray-500 mb-1">
+          <div class="w-3 h-3 bg-gray-300 rounded-full animate-pulse"></div>
+          <span>{{ 'report.loadingRoute' | translate }}</span>
+        </div>
+        } @else if (error()) {
+        <div class="flex items-center gap-2 text-sm text-red-600 mb-1">
+          <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+          <span>{{ 'report.errorLoadingRoute' | translate }}</span>
+        </div>
+        } @else {
+        <div class="flex items-center gap-2 text-sm text-gray-600 mb-1">
+          <div class="w-3 h-3 bg-blue-500 rounded-full"></div>
+          <span>{{ startPoint.name }}</span>
+        </div>
+
+        <!-- Linea continua verticale -->
+        <div class="flex justify-start ml-1.5">
+          <div class="w-0 border-l-2 border-solid border-gray-400 h-3"></div>
+        </div>
+
+        <div class="flex items-center gap-2 text-sm text-gray-600 mt-1">
+          <svg width="16" height="24" viewBox="0 0 24 36" fill="none">
+            <path
+              d="M12 0C5.373 0 0 5.373 0 12c0 9 12 24 12 24s12-15 12-24c0-6.627-5.373-12-12-12z"
+              fill="#3b82f6"
+            />
+            <circle cx="12" cy="12" r="6" fill="white" />
+          </svg>
+          <span>{{ endPoint.name }}</span>
+        </div>
+        }
+      </div>
+
+      <!-- Mappa -->
+      <div class="h-96 md:h-[500px] rounded-lg overflow-hidden border">
+        <mgl-map
+          [style]="mapStyle()"
+          [zoom]="[mapZoom()]"
+          [center]="mapCenter()"
+          class="w-full h-full"
+          (mapLoad)="onMapLoad($event)"
+        >
+          <!-- Marker di partenza -->
+          <mgl-geojson-source
+            id="start-point"
+            [data]="{
+              type: 'FeatureCollection',
+              features: [
+                {
+                  type: 'Feature',
+                  geometry: {
+                    type: 'Point',
+                    coordinates: [startPoint.lon, startPoint.lat]
+                  },
+                  properties: {
+                    name: startPoint.name,
+                    type: 'start'
+                  }
+                }
+              ]
+            }"
+          ></mgl-geojson-source>
+
+          <!-- Marker di arrivo -->
+          <mgl-geojson-source
+            id="end-point"
+            [data]="{
+              type: 'FeatureCollection',
+              features: [
+                {
+                  type: 'Feature',
+                  geometry: {
+                    type: 'Point',
+                    coordinates: [endPoint.lon, endPoint.lat]
+                  },
+                  properties: {
+                    name: endPoint.name,
+                    type: 'end'
+                  }
+                }
+              ]
+            }"
+          ></mgl-geojson-source>
+
+          <!-- Source per il percorso dall'API OTP -->
+          @if (tripGeometry()) {
+          <mgl-geojson-source
+            id="route"
+            [data]="tripGeometry()!"
+          ></mgl-geojson-source>
+
+          <!-- Layer per il percorso -->
+          <mgl-layer
+            id="route-line"
+            type="line"
+            source="route"
+            [paint]="{
+              'line-color': '#0062ff',
+              'line-width': 3,
+              'line-opacity': 0.7
+            }"
+          ></mgl-layer>
+          }
+
+          <!-- Layer per il marker di partenza (sopra il percorso) -->
+          <mgl-layer
+            id="start-marker"
+            type="symbol"
+            source="start-point"
+            [layout]="{
+              'icon-image': 'generic_marker',
+              'icon-size': 0.15,
+              'icon-anchor': 'bottom'
+            }"
+          ></mgl-layer>
+
+          <!-- Layer per il marker di arrivo (sopra il percorso) -->
+          <mgl-layer
+            id="end-marker"
+            type="symbol"
+            source="end-point"
+            [layout]="{
+              'icon-image': 'generic_marker',
+              'icon-size': 0.15,
+              'icon-anchor': 'bottom'
+            }"
+          ></mgl-layer>
+        </mgl-map>
+      </div>
+    </div>
+    <!-- Sezione Grafico -->
+    <div class="xl:col-span-3 bg-white rounded-lg shadow-sm border p-6">
+      <h2 class="text-lg font-semibold text-gray-900 mb-4">
+        {{ 'report.hourlyDistribution' | translate }}
+      </h2>
+      <!-- Grafico distribuzione oraria -->
+      <div class="h-96 md:h-[500px] relative">
+        <canvas #chart id="chart-canvas" class="w-full h-full"></canvas>
+      </div>
+    </div>
+  </div>
+</div>

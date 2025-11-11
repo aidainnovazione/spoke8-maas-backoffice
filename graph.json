@@ -1,0 +1,642 @@
+{
+  "graph": {
+    "nodes": {
+      "data-access-trip": {
+        "name": "data-access-trip",
+        "type": "lib",
+        "data": {
+          "root": "libs/trip/data-access-trip",
+          "name": "data-access-trip",
+          "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+          "sourceRoot": "libs/trip/data-access-trip/src",
+          "prefix": "lib",
+          "projectType": "library",
+          "tags": [],
+          "targets": {
+            "lint": {
+              "executor": "@nx/eslint:lint",
+              "configurations": {},
+              "options": {},
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "{workspaceRoot}/.eslintrc.json",
+                "{workspaceRoot}/.eslintignore",
+                "{workspaceRoot}/eslint.config.mjs"
+              ]
+            }
+          },
+          "implicitDependencies": []
+        }
+      },
+      "feat-trip-finder": {
+        "name": "feat-trip-finder",
+        "type": "lib",
+        "data": {
+          "root": "libs/trip/feat-trip-finder",
+          "name": "feat-trip-finder",
+          "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+          "sourceRoot": "libs/trip/feat-trip-finder/src",
+          "prefix": "lib",
+          "projectType": "library",
+          "tags": [],
+          "targets": {
+            "lint": {
+              "executor": "@nx/eslint:lint",
+              "configurations": {},
+              "options": {},
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "{workspaceRoot}/.eslintrc.json",
+                "{workspaceRoot}/.eslintignore",
+                "{workspaceRoot}/eslint.config.mjs"
+              ]
+            }
+          },
+          "implicitDependencies": []
+        }
+      },
+      "feat-trip-shell": {
+        "name": "feat-trip-shell",
+        "type": "lib",
+        "data": {
+          "root": "libs/trip/feat-trip-shell",
+          "name": "feat-trip-shell",
+          "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+          "sourceRoot": "libs/trip/feat-trip-shell/src",
+          "prefix": "lib",
+          "projectType": "library",
+          "tags": [],
+          "targets": {
+            "lint": {
+              "executor": "@nx/eslint:lint",
+              "configurations": {},
+              "options": {},
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "{workspaceRoot}/.eslintrc.json",
+                "{workspaceRoot}/.eslintignore",
+                "{workspaceRoot}/eslint.config.mjs"
+              ]
+            }
+          },
+          "implicitDependencies": []
+        }
+      },
+      "data-access-poi": {
+        "name": "data-access-poi",
+        "type": "lib",
+        "data": {
+          "root": "libs/poi/data-access-poi",
+          "name": "data-access-poi",
+          "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+          "sourceRoot": "libs/poi/data-access-poi/src",
+          "prefix": "lib",
+          "projectType": "library",
+          "tags": [],
+          "targets": {
+            "lint": {
+              "executor": "@nx/eslint:lint",
+              "configurations": {},
+              "options": {},
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "{workspaceRoot}/.eslintrc.json",
+                "{workspaceRoot}/.eslintignore",
+                "{workspaceRoot}/eslint.config.mjs"
+              ]
+            }
+          },
+          "implicitDependencies": []
+        }
+      },
+      "feat-poi-shell": {
+        "name": "feat-poi-shell",
+        "type": "lib",
+        "data": {
+          "root": "libs/poi/feat-poi-shell",
+          "name": "feat-poi-shell",
+          "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+          "sourceRoot": "libs/poi/feat-poi-shell/src",
+          "prefix": "lib",
+          "projectType": "library",
+          "tags": [],
+          "targets": {
+            "lint": {
+              "executor": "@nx/eslint:lint",
+              "configurations": {},
+              "options": {},
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "{workspaceRoot}/.eslintrc.json",
+                "{workspaceRoot}/.eslintignore",
+                "{workspaceRoot}/eslint.config.mjs"
+              ]
+            }
+          },
+          "implicitDependencies": []
+        }
+      },
+      "feat-poi-list": {
+        "name": "feat-poi-list",
+        "type": "lib",
+        "data": {
+          "root": "libs/poi/feat-poi-list",
+          "name": "feat-poi-list",
+          "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+          "sourceRoot": "libs/poi/feat-poi-list/src",
+          "prefix": "lib",
+          "projectType": "library",
+          "tags": [],
+          "targets": {
+            "lint": {
+              "executor": "@nx/eslint:lint",
+              "configurations": {},
+              "options": {},
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "{workspaceRoot}/.eslintrc.json",
+                "{workspaceRoot}/.eslintignore",
+                "{workspaceRoot}/eslint.config.mjs"
+              ]
+            }
+          },
+          "implicitDependencies": []
+        }
+      },
+      "feat-poi-map": {
+        "name": "feat-poi-map",
+        "type": "lib",
+        "data": {
+          "root": "libs/poi/feat-poi-map",
+          "name": "feat-poi-map",
+          "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+          "sourceRoot": "libs/poi/feat-poi-map/src",
+          "prefix": "lib",
+          "projectType": "library",
+          "tags": [],
+          "targets": {
+            "lint": {
+              "executor": "@nx/eslint:lint",
+              "configurations": {},
+              "options": {},
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "{workspaceRoot}/.eslintrc.json",
+                "{workspaceRoot}/.eslintignore",
+                "{workspaceRoot}/eslint.config.mjs"
+              ]
+            }
+          },
+          "implicitDependencies": []
+        }
+      },
+      "backoffice-fe": {
+        "name": "backoffice-fe",
+        "type": "app",
+        "data": {
+          "root": "apps/backoffice-fe",
+          "name": "backoffice-fe",
+          "$schema": "../../node_modules/nx/schemas/project-schema.json",
+          "projectType": "application",
+          "prefix": "app",
+          "sourceRoot": "apps/backoffice-fe/src",
+          "tags": [],
+          "targets": {
+            "build": {
+              "executor": "@angular-devkit/build-angular:application",
+              "outputs": [
+                "{options.outputPath}"
+              ],
+              "options": {
+                "outputPath": "dist/apps/backoffice-fe",
+                "index": "apps/backoffice-fe/src/index.html",
+                "browser": "apps/backoffice-fe/src/main.ts",
+                "polyfills": [
+                  "zone.js"
+                ],
+                "tsConfig": "apps/backoffice-fe/tsconfig.app.json",
+                "assets": [
+                  {
+                    "glob": "**/*",
+                    "input": "apps/backoffice-fe/public"
+                  }
+                ],
+                "styles": [
+                  "@angular/material/prebuilt-themes/azure-blue.css",
+                  "apps/backoffice-fe/src/styles.scss",
+                  "node_modules/maplibre-gl/dist/maplibre-gl.css"
+                ],
+                "scripts": []
+              },
+              "configurations": {
+                "production": {
+                  "budgets": [
+                    {
+                      "type": "initial",
+                      "maximumWarning": "500kb",
+                      "maximumError": "1mb"
+                    },
+                    {
+                      "type": "anyComponentStyle",
+                      "maximumWarning": "4kb",
+                      "maximumError": "8kb"
+                    }
+                  ],
+                  "outputHashing": "all"
+                },
+                "development": {
+                  "optimization": false,
+                  "extractLicenses": false,
+                  "sourceMap": true
+                }
+              },
+              "defaultConfiguration": "production",
+              "parallelism": true,
+              "cache": true,
+              "dependsOn": [
+                "^build"
+              ],
+              "inputs": [
+                "production",
+                "^production"
+              ]
+            },
+            "serve": {
+              "continuous": true,
+              "executor": "@angular-devkit/build-angular:dev-server",
+              "configurations": {
+                "production": {
+                  "buildTarget": "backoffice-fe:build:production"
+                },
+                "development": {
+                  "buildTarget": "backoffice-fe:build:development"
+                }
+              },
+              "defaultConfiguration": "development",
+              "options": {
+                "proxyConfig": "apps/backoffice-fe/proxy.conf.json"
+              },
+              "parallelism": true
+            },
+            "extract-i18n": {
+              "executor": "@angular-devkit/build-angular:extract-i18n",
+              "options": {
+                "buildTarget": "backoffice-fe:build"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "lint": {
+              "executor": "@nx/eslint:lint",
+              "configurations": {},
+              "options": {},
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "{workspaceRoot}/.eslintrc.json",
+                "{workspaceRoot}/.eslintignore",
+                "{workspaceRoot}/eslint.config.mjs"
+              ]
+            },
+            "serve-static": {
+              "continuous": true,
+              "executor": "@nx/web:file-server",
+              "options": {
+                "buildTarget": "backoffice-fe:build",
+                "staticFilePath": "dist/apps/backoffice-fe/browser",
+                "spa": true
+              },
+              "configurations": {},
+              "parallelism": true
+            }
+          },
+          "implicitDependencies": []
+        }
+      },
+      "shared-config": {
+        "name": "shared-config",
+        "type": "lib",
+        "data": {
+          "root": "libs/shared/config",
+          "name": "shared-config",
+          "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+          "sourceRoot": "libs/shared/config/src",
+          "prefix": "lib",
+          "projectType": "library",
+          "tags": [],
+          "targets": {
+            "lint": {
+              "executor": "@nx/eslint:lint",
+              "configurations": {},
+              "options": {},
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "{workspaceRoot}/.eslintrc.json",
+                "{workspaceRoot}/.eslintignore",
+                "{workspaceRoot}/eslint.config.mjs"
+              ]
+            }
+          },
+          "implicitDependencies": []
+        }
+      },
+      "shared-pipes": {
+        "name": "shared-pipes",
+        "type": "lib",
+        "data": {
+          "root": "libs/shared/pipes",
+          "name": "shared-pipes",
+          "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+          "sourceRoot": "libs/shared/pipes/src",
+          "prefix": "lib",
+          "projectType": "library",
+          "tags": [],
+          "targets": {
+            "lint": {
+              "executor": "@nx/eslint:lint",
+              "configurations": {},
+              "options": {},
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "{workspaceRoot}/.eslintrc.json",
+                "{workspaceRoot}/.eslintignore",
+                "{workspaceRoot}/eslint.config.mjs"
+              ]
+            }
+          },
+          "implicitDependencies": []
+        }
+      },
+      "shared-utils": {
+        "name": "shared-utils",
+        "type": "lib",
+        "data": {
+          "root": "libs/shared/utils",
+          "name": "shared-utils",
+          "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+          "sourceRoot": "libs/shared/utils/src",
+          "prefix": "lib",
+          "projectType": "library",
+          "tags": [],
+          "targets": {
+            "lint": {
+              "executor": "@nx/eslint:lint",
+              "configurations": {},
+              "options": {},
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "{workspaceRoot}/.eslintrc.json",
+                "{workspaceRoot}/.eslintignore",
+                "{workspaceRoot}/eslint.config.mjs"
+              ]
+            }
+          },
+          "implicitDependencies": []
+        }
+      },
+      "shared-auth": {
+        "name": "shared-auth",
+        "type": "lib",
+        "data": {
+          "root": "libs/shared/auth",
+          "name": "shared-auth",
+          "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+          "sourceRoot": "libs/shared/auth/src",
+          "prefix": "lib",
+          "projectType": "library",
+          "tags": [],
+          "targets": {
+            "lint": {
+              "executor": "@nx/eslint:lint",
+              "configurations": {},
+              "options": {},
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "{workspaceRoot}/.eslintrc.json",
+                "{workspaceRoot}/.eslintignore",
+                "{workspaceRoot}/eslint.config.mjs"
+              ]
+            }
+          },
+          "implicitDependencies": []
+        }
+      },
+      "shared-ui": {
+        "name": "shared-ui",
+        "type": "lib",
+        "data": {
+          "root": "libs/shared/ui",
+          "name": "shared-ui",
+          "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+          "sourceRoot": "libs/shared/ui/src",
+          "prefix": "lib",
+          "projectType": "library",
+          "tags": [],
+          "targets": {
+            "lint": {
+              "executor": "@nx/eslint:lint",
+              "configurations": {},
+              "options": {},
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "{workspaceRoot}/.eslintrc.json",
+                "{workspaceRoot}/.eslintignore",
+                "{workspaceRoot}/eslint.config.mjs"
+              ]
+            }
+          },
+          "implicitDependencies": []
+        }
+      },
+      "ui": {
+        "name": "ui",
+        "type": "lib",
+        "data": {
+          "root": "libs/trip/ui",
+          "name": "ui",
+          "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+          "sourceRoot": "libs/trip/ui/src",
+          "prefix": "lib",
+          "projectType": "library",
+          "tags": [],
+          "targets": {
+            "lint": {
+              "executor": "@nx/eslint:lint",
+              "configurations": {},
+              "options": {},
+              "parallelism": true,
+              "cache": true,
+              "inputs": [
+                "default",
+                "{workspaceRoot}/.eslintrc.json",
+                "{workspaceRoot}/.eslintignore",
+                "{workspaceRoot}/eslint.config.mjs"
+              ]
+            }
+          },
+          "implicitDependencies": []
+        }
+      }
+    },
+    "dependencies": {
+      "data-access-trip": [],
+      "feat-trip-finder": [
+        {
+          "source": "feat-trip-finder",
+          "target": "shared-ui",
+          "type": "static"
+        },
+        {
+          "source": "feat-trip-finder",
+          "target": "data-access-trip",
+          "type": "static"
+        },
+        {
+          "source": "feat-trip-finder",
+          "target": "ui",
+          "type": "static"
+        }
+      ],
+      "feat-trip-shell": [
+        {
+          "source": "feat-trip-shell",
+          "target": "shared-ui",
+          "type": "static"
+        },
+        {
+          "source": "feat-trip-shell",
+          "target": "feat-trip-finder",
+          "type": "static"
+        }
+      ],
+      "data-access-poi": [],
+      "feat-poi-shell": [
+        {
+          "source": "feat-poi-shell",
+          "target": "shared-ui",
+          "type": "static"
+        },
+        {
+          "source": "feat-poi-shell",
+          "target": "feat-poi-list",
+          "type": "static"
+        },
+        {
+          "source": "feat-poi-shell",
+          "target": "feat-poi-map",
+          "type": "static"
+        }
+      ],
+      "feat-poi-list": [
+        {
+          "source": "feat-poi-list",
+          "target": "data-access-poi",
+          "type": "static"
+        },
+        {
+          "source": "feat-poi-list",
+          "target": "shared-ui",
+          "type": "static"
+        },
+        {
+          "source": "feat-poi-list",
+          "target": "shared-config",
+          "type": "static"
+        }
+      ],
+      "feat-poi-map": [],
+      "backoffice-fe": [
+        {
+          "source": "backoffice-fe",
+          "target": "shared-auth",
+          "type": "static"
+        },
+        {
+          "source": "backoffice-fe",
+          "target": "feat-trip-shell",
+          "type": "dynamic"
+        },
+        {
+          "source": "backoffice-fe",
+          "target": "feat-poi-shell",
+          "type": "dynamic"
+        },
+        {
+          "source": "backoffice-fe",
+          "target": "shared-config",
+          "type": "static"
+        },
+        {
+          "source": "backoffice-fe",
+          "target": "shared-ui",
+          "type": "static"
+        }
+      ],
+      "shared-config": [],
+      "shared-pipes": [
+        {
+          "source": "shared-pipes",
+          "target": "shared-utils",
+          "type": "static"
+        }
+      ],
+      "shared-utils": [],
+      "shared-auth": [
+        {
+          "source": "shared-auth",
+          "target": "shared-config",
+          "type": "static"
+        }
+      ],
+      "shared-ui": [
+        {
+          "source": "shared-ui",
+          "target": "shared-pipes",
+          "type": "static"
+        },
+        {
+          "source": "shared-ui",
+          "target": "shared-config",
+          "type": "static"
+        }
+      ],
+      "ui": [
+        {
+          "source": "ui",
+          "target": "shared-ui",
+          "type": "static"
+        },
+        {
+          "source": "ui",
+          "target": "data-access-trip",
+          "type": "static"
+        }
+      ]
+    }
+  }
+}

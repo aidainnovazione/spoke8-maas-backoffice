@@ -1,0 +1,54 @@
+<ui-modal #modal>
+  <div class="flex flex-col gap-4 rounded bg-primary-rest w-[700px] h-[500px]">
+    <div class="text-primary text-xl font-semibold">
+      {{ 'otp.instances.addTitle' | translate }}
+    </div>
+
+    <div class="flex flex-1">
+      <ag-grid-angular
+        class="ag-theme-material w-full h-full"
+        [gridOptions]="gridOptions"
+        [rowData]="build()"
+        (gridReady)="onGridReady($event)"
+      ></ag-grid-angular>
+    </div>
+  </div>
+
+  <div class="flex">
+    <form [formGroup]="instanceForm" class="flex flex-col gap-4 w-full p-4">
+      <div class="grid grid-cols-2 gap-4">
+        <div class="flex flex-col gap-2">
+          <label for="instanceName" class="text-sm text-primary font-semibold">
+            {{ 'otp.instances.instanceName' | translate }}
+          </label>
+          <input
+            id="instanceName"
+            type="text"
+            formControlName="instanceName"
+            [placeholder]="'otp.instances.instanceName' | translate"
+            class="p-2 border rounded bg-primary-rest text-primary border-border focus:outline-none focus:ring-2 focus:ring-brand"
+          />
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="flex items-center justify-end gap-4">
+    <ui-button
+      [btnStyle]="
+        'rounded border-0 p-2 font-semibold text-brand bg-primary-rest'
+      "
+      (click)="onClose()"
+    >
+      {{ 'common.cancel' | translate }}
+    </ui-button>
+    <ui-button
+      [btnStyle]="
+        'rounded border-0 p-2 font-semibold text-white bg-blue-600 hover:bg-blue-700'
+      "
+      (click)="onConfirm()"
+    >
+      {{ 'common.create' | translate }}
+    </ui-button>
+  </div>
+</ui-modal>

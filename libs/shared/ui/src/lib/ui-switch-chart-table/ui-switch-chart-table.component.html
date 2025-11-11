@@ -1,0 +1,22 @@
+<div class="flex flex-row rounded-md overflow-hidden cursor-pointer shadow-md">
+  <button
+    class="flex items-center justify-center flex-1 w-8 h-8"
+    [ngClass]="{
+      'bg-brand-rest text-inverse': activeElement() === 'chart',
+      'bg-secondary-rest text-primary-rest': activeElement() !== 'chart',
+    }"
+    (click)="setActiveElement('chart')"
+  >
+    <mat-icon class="text-lg">bar_chart</mat-icon>
+  </button>
+  <button
+    class="flex items-center justify-center flex-1 w-8 h-8"
+    [ngClass]="{
+      'bg-brand-rest text-inverse': activeElement() === 'table',
+      'bg-secondary-rest text-primary-rest': activeElement() !== 'table',
+    }"
+    (click)="setActiveElement('table')"
+  >
+    <mat-icon class="text-lg">list</mat-icon>
+  </button>
+</div>

@@ -1,0 +1,23 @@
+.xng-breadcrumb-link .breadcrumb {
+  color: rgba(var(--sys-color-text-brand));
+}
+
+.xng-breadcrumb-trail {
+  color: rgba(var(--sys-color-text-secondary));
+}
+
+.xng-breadcrumb-separator {
+  color: rgba(var(--sys-color-text-primary));
+}
+
+.xng-breadcrumb-item {
+  user-select: none;
+}
+
+.xng-breadcrumb-link {
+  height: 2.5rem;
+}
+
+.xng-breadcrumb-list {
+  flex-wrap: nowrap !important;
+}

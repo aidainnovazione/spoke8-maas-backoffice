@@ -1,0 +1,46 @@
+<div class="bg-primary-rest rounded-lg h-9 date-picker">
+  <div class="flex flex-row items-center h-full px-2">
+    <div class="flex-1">
+      <input
+        class="w-full text-primary bg-transparent outline-none placeholder-grey-[#f2f2f2] disabled:opacity-30 disabled:cursor-not-allowed"
+        matInput
+        [formControl]="dateControl"
+        (blur)="onTouched()"
+        [mtxDatetimepicker]="datetimePicker"
+        [placeholder]="placeholder()"
+        (click)="datetimePicker.open()"
+        (dateChange)="onDateChange($event)"
+      />
+    </div>
+    <mtx-datetimepicker-toggle [for]="datetimePicker" />
+  </div>
+
+  <mtx-datetimepicker
+    #datetimePicker
+    [type]="type"
+    [mode]="mode"
+    [disabled]="dateControl.disabled || disabled()"
+    [multiYearSelector]="multiYearSelector"
+    [calendarHeaderComponent]="customHeader"
+    [startView]="startView"
+    [twelvehour]="twelvehour"
+    [timeInterval]="timeInterval"
+    [touchUi]="touchUi"
+    [timeInput]="timeInput"
+    [timeInputAutoFocus]="timeInputAutoFocus"
+    [showWeekNumbers]="showWeekNumbers"
+    class="bg-secondary-rest text-primary"
+  >
+    <mtx-datetimepicker-actions>
+      <button mat-button mtxDatetimepickerClear>
+        {{ 'common.clear' | translate }}
+      </button>
+      <button mat-button mtxDatetimepickerCancel>
+        {{ 'common.cancel' | translate }}
+      </button>
+      <button mat-raised-button mtxDatetimepickerApply>
+        {{ 'common.apply' | translate }}
+      </button>
+    </mtx-datetimepicker-actions>
+  </mtx-datetimepicker>
+</div>

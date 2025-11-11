@@ -1,0 +1,81 @@
+<ui-modal #modal>
+  <form
+    class="flex flex-col gap-4 rounded bg-primary-rest w-[500px] p-4"
+    [formGroup]="poiForm"
+  >
+    <div class="text-primary text-xl font-semibold">
+      {{ 'poi.addDialog' | translate }}
+    </div>
+
+    <div class="flex gap-4">
+      <div class="flex flex-col flex-1 gap-1">
+        <label for="name" class="text-sm text-primary font-semibold">
+          {{ 'poi.name' | translate }}
+        </label>
+        <input
+          id="name"
+          type="text"
+          class="input"
+          formControlName="name"
+          placeholder="{{ 'poi.name' | translate }}"
+          class="placeholder:text-tertiary bg-primary-rest border-secondary text-secondary h-7 w-48 rounded-md border indent-2 text-sm outline-none placeholder:text-sm"
+        />
+      </div>
+      <div class="flex flex-col flex-1 gap-1">
+        <label for="description" class="text-sm text-primary font-semibold">
+          {{ 'poi.description' | translate }}
+        </label>
+        <input
+          id="description"
+          type="text"
+          class="input"
+          formControlName="description"
+          placeholder="{{ 'poi.description' | translate }}"
+          class="placeholder:text-tertiary bg-primary-rest border-secondary text-secondary h-7 w-48 rounded-md border indent-2 text-sm outline-none placeholder:text-sm"
+        />
+      </div>
+    </div>
+    <div class="flex gap-4">
+      <div class="flex flex-col flex-1 gap-1">
+        <label for="latitude" class="text-sm text-primary font-semibold">
+          {{ 'poi.latitude' | translate }}
+        </label>
+        <input
+          id="latitude"
+          type="text"
+          class="input"
+          formControlName="latitude"
+          placeholder="{{ 'poi.latitude' | translate }}"
+          class="placeholder:text-tertiary bg-primary-rest border-secondary text-secondary h-7 w-48 rounded-md border indent-2 text-sm outline-none placeholder:text-sm"
+        />
+      </div>
+      <div class="flex flex-col flex-1 gap-1">
+        <label for="longitude" class="text-sm text-primary font-semibold">
+          {{ 'poi.longitude' | translate }}
+        </label>
+        <input
+          id="longitude"
+          type="text"
+          class="input"
+          formControlName="longitude"
+          placeholder="{{ 'poi.longitude' | translate }}"
+          class="placeholder:text-tertiary bg-primary-rest border-secondary text-secondary h-7 w-48 rounded-md border indent-2 text-sm outline-none placeholder:text-sm"
+        />
+      </div>
+    </div>
+
+    <div class="flex items-center justify-end gap-4 pt-4">
+      <ui-button
+        [label]="'common.cancel'"
+        btnStyle="border-secondary text-primary"
+        (click)="closeAddModal()"
+      ></ui-button>
+
+      <ui-button
+        [label]="'common.save'"
+        btnStyle="border-brand bg-brand-rest text-onBrand hover:bg-brand-hover"
+        (click)="addPoi()"
+      ></ui-button>
+    </div>
+  </form>
+</ui-modal>

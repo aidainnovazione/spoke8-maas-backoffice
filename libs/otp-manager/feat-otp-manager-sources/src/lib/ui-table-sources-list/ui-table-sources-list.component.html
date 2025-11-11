@@ -1,0 +1,143 @@
+<div class="flex flex-col w-full h-full gap-2">
+  <div class="flex flex-row justify-between items-center gap-2">
+    <ui-searchbar
+      class="w-72"
+      (searchChange)="gridApi?.setGridOption('quickFilterText', $event)"
+    />
+    <div class="flex gap-2">
+      <ui-button
+        icon="refresh"
+        [label]="'button.refresh' | translate"
+        [isBtnDisabled]="isLoading()"
+        btnStyle="border-brand text-brand hover:bg-secondary-hover"
+        (click)="refreshClick.emit()"
+      />
+      <ui-button
+        icon="add"
+        [label]="'button.add' | translate"
+        [isBtnDisabled]="isLoading()"
+        btnStyle="border-brand text-brand hover:bg-secondary-hover"
+        (click)="openAddTransitFeedModal()"
+      />
+      <ui-button
+        [label]="'common.uploadFile' | translate"
+        icon="upload"
+        btnStyle="bg-brand text-brand border-brand"
+        (click)="onUploadFile()"
+      />
+    </div>
+  </div>
+
+  <div class="flex flex-1">
+    <ag-grid-angular
+      class="ag-theme-material w-full h-full"
+      [loading]="isLoading()"
+      [gridOptions]="gridOptions"
+      [rowData]="feedsWithValidity"
+      (gridReady)="onGridReady($event)"
+      [editType]="editType"
+    ></ag-grid-angular>
+  </div>
+</div>
+
+<!-- Delete file data modal -->
+<ui-modal #deleteModal>
+  <div class="flex flex-col gap-4 rounded bg-primary-rest w-[500px]">
+    <div class="text-primary text-xl font-semibold">
+      {{ 'dialog.confirmDelete' | translate }}
+    </div>
+
+    <div class="text-primary">
+      {{
+        'otp.sources.confirmDeleteMessage'
+          | translate : { name: deleteModal.data()?.feedId }
+      }}
+    </div>
+
+    <!-- footer -->
+    <div class="flex items-center justify-end gap-4">
+      <ui-button
+        [btnStyle]="
+          'rounded border-0 p-2 font-semibold text-brand bg-primary-rest'
+        "
+        (click)="cancelDelete()"
+      >
+        {{ 'common.cancel' | translate }}
+      </ui-button>
+      <ui-button
+        icon="delete"
+        [btnStyle]="
+          'rounded border-0 p-2 font-semibold text-white bg-red-600 hover:bg-red-700'
+        "
+        (click)="confirmDelete(deleteModal.data())"
+      >
+        {{ 'common.delete' | translate }}
+      </ui-button>
+    </div>
+  </div>
+</ui-modal>
+
+<!-- Form modal -->
+<ui-form-modal
+  #addModal
+  (cancel)="cancelAdd()"
+  (newTransitFeed)="saveNewTransitFeed($event)"
+></ui-form-modal>
+
+<ui-status-sources-modal #invalidModal></ui-status-sources-modal>
+
+<ui-modal #uploadModal>
+  <div class="text-primary text-lg font-semibold">
+    {{ 'otp.sources.addFile' | translate }}
+  </div>
+  <form [formGroup]="uploadForm" class="flex flex-col gap-4 p-4">
+    <div class="flex gap-4">
+      <div class="flex flex-col flex-1 gap-1">
+        <label for="feedId" class="text-sm text-primary font-semibold">
+          {{ 'otp.sources.feedId' | translate }}
+        </label>
+        <input
+          id="feedId"
+          type="text"
+          class="input"
+          formControlName="feed_id"
+          placeholder="{{ 'otp.sources.feedId' | translate }}"
+          class="placeholder:text-tertiary bg-primary-rest border-secondary text-secondary h-7 w-48 rounded-md border indent-2 text-sm outline-none placeholder:text-sm"
+        />
+      </div>
+      <div class="flex flex-col flex-1 gap-1">
+        <label for="type" class="text-sm text-primary font-semibold">
+          {{ 'otp.sources.type' | translate }}
+        </label>
+        <input
+          id="type"
+          type="text"
+          class="input"
+          formControlName="type"
+          placeholder="{{ 'otp.sources.type' | translate }}"
+          class="placeholder:text-tertiary bg-primary-rest border-secondary text-secondary h-7 w-48 rounded-md border indent-2 text-sm outline-none placeholder:text-sm"
+        />
+      </div>
+    </div>
+    <div class="flex gap-4">
+      <div class="flex flex-col flex-1 gap-1">
+        <label for="region" class="text-sm text-primary font-semibold">
+          {{ 'otp.sources.region' | translate }}
+        </label>
+        <input
+          id="region"
+          type="text"
+          class="input"
+          formControlName="region"
+          placeholder="{{ 'otp.sources.region' | translate }}"
+          class="placeholder:text-tertiary bg-primary-rest border-secondary text-secondary h-7 w-48 rounded-md border indent-2 text-sm outline-none placeholder:text-sm"
+        />
+      </div>
+    </div>
+
+    <ui-upload-form
+      (saveClick)="onFileUploaded($event)"
+      (cancelClick)="onUploadCancel()"
+    />
+  </form>
+</ui-modal>

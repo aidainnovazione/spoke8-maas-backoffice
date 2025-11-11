@@ -1,0 +1,25 @@
+<ui-modal #modal>
+  <div
+    class="flex flex-col gap-4 rounded bg-primary-rest w-[90vw] max-w-[1200px] h-[80vh] max-h-[800px]"
+  >
+    <div class="flex flex-col h-full gap-2">
+      <div class="text-primary text-xl font-semibold">
+        {{ 'otp.instances.failedTitle' | translate }}
+      </div>
+      <div class="flex-1 overflow-hidden">
+        <ngx-monaco-editor
+          [options]="editorOptions"
+          [model]="{ value: logs(), language: 'text' }"
+          style="height: 100%; width: 100%"
+        ></ngx-monaco-editor>
+      </div>
+    </div>
+    <div class="flex items-center justify-end gap-4">
+      <ui-button
+        [label]="'common.close'"
+        btnStyle="border-secondary text-primary"
+        (click)="closeModal()"
+      ></ui-button>
+    </div>
+  </div>
+</ui-modal>

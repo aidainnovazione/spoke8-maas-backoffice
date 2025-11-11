@@ -1,0 +1,63 @@
+<div class="flex">
+  <!--Icons & -->
+  <div class="flex flex-col items-center pt-4 w-10 shrink-0">
+    <span class="material-icons text-blue-300 text-xl"
+      >fiber_manual_record</span
+    >
+    <div class="w-px bg-gray-400 h-12"></div>
+    <span class="material-icons text-blue-300 text-xl">location_on</span>
+    <div class="w-px h-9"></div>
+    <span class="material-icons text-blue-300 text-xl">more_time</span>
+  </div>
+
+  <form [formGroup]="tripForm" class="flex flex-col gap-3 flex-1 min-w-0">
+    <div class="flex flex-col gap-1">
+      <p class="text-sm font-semibold">{{ 'trip.start' | translate }}</p>
+      <ng-select
+        [items]="startOptions()"
+        bindLabel="displayName"
+        [loading]="isLoadingStart()"
+        [formControl]="startControl"
+        [searchable]="true"
+        [clearable]="true"
+        placeholder="{{ 'trip.startLocation' | translate }}"
+        (search)="
+          startSearch.emit($event.term); this.selectLocation.emit('start')
+        "
+        class="w-full"
+      ></ng-select>
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <p class="text-sm font-semibold">{{ 'trip.destination' | translate }}</p>
+      <ng-select
+        [items]="destinationOptions()"
+        bindLabel="displayName"
+        [loading]="isLoadingDestination()"
+        [formControl]="destinationControl"
+        [searchable]="true"
+        [clearable]="true"
+        placeholder="{{ 'trip.destinationLocation' | translate }}"
+        (search)="
+          destinationSearch.emit($event.term);
+          this.selectLocation.emit('destination')
+        "
+        class="w-full"
+      ></ng-select>
+    </div>
+
+    <div class="flex flex-col">
+      <p class="text-sm font-semibold">{{ 'trip.date' | translate }}</p>
+      <ui-date-time-input [formControl]="tripDateControl"></ui-date-time-input>
+    </div>
+
+    <div class="flex justify-end">
+      <ui-button
+        [label]="'trip.search'"
+        [btnStyle]="'bg-blue-600 text-white hover:bg-blue-700'"
+        [isBtnDisabled]="tripForm.invalid"
+        (click)="searchTrip()"
+      ></ui-button>
+    </div>
+  </form>
+</div>

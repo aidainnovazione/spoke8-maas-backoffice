@@ -1,0 +1,26 @@
+<div class="border-secondary border-b">
+  <div
+    class="flex flex-wrap text-center text-sm font-medium text-secondary px-4"
+  >
+    <!-- routing tabs-->
+    @for (component of tabRoutes(); track component; let index = $index) {
+    <button
+      class="text-primary group inline-flex items-center justify-center gap-2 rounded-t-lg border-b-1 border-transparent px-4 py-2 text-opacity-40"
+      [disabled]="component.disabled()"
+      [routerLink]="component.link()"
+      #route
+      routerLinkActive="active"
+      [ngClass]="{
+        'hover:border-primary cursor-pointer hover:text-opacity-100':
+          !component.disabled(),
+        'cursor-not-allowed opacity-25': component.disabled()
+      }"
+    >
+      @if (component.icon()) {
+      <mat-icon>{{ component.icon() }}</mat-icon>
+      }
+      <div class="text-base">{{ component.label() || '' }}</div>
+    </button>
+    }
+  </div>
+</div>

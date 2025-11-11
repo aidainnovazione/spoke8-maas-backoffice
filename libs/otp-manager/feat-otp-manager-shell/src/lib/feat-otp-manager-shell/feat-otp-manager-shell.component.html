@@ -1,0 +1,23 @@
+<div class="flex flex-col flex-1">
+  <ui-title [titleData]="title"></ui-title>
+  <!-- tripShellService.title() -->
+  <ui-nav-tabs>
+    <ui-nav-tab
+      [label]="'otp.sources.sources' | translate"
+      [link]="'/otp-manager/sources'"
+    ></ui-nav-tab>
+    <ui-nav-tab
+      [label]="'otp.build.buildOTP' | translate"
+      [link]="'/otp-manager/build'"
+    ></ui-nav-tab>
+    <ui-nav-tab
+      [label]="'otp.instances.instances' | translate"
+      [link]="'/otp-manager/instances'"
+    ></ui-nav-tab>
+  </ui-nav-tabs>
+
+  <!-- page content -->
+  <div class="flex flex-col flex-1 overflow-auto">
+    <router-outlet></router-outlet>
+  </div>
+</div>

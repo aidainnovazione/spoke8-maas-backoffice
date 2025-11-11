@@ -1,0 +1,178 @@
+<!-- Transit mode buttons -->
+<div class="flex gap-2 p-2">
+  @for (data of transitModeData(); track data.mode) {
+  <button
+    (click)="setActiveMode(data.mode!)"
+    class="w-16 h-14 py-1 rounded border flex flex-col items-center gap-1 text-sm"
+    [class.bg-blue-600]="activeMode() === data.mode"
+    [class.text-white]="activeMode() === data.mode"
+  >
+    <span class="material-symbols-outlined text-xl">{{ data.icon }}</span>
+    <span>{{ data.label | translate }}</span>
+  </button>
+
+  }
+</div>
+
+<!-- Spinner -->
+@if (isLoading()) {
+<div class="flex justify-center items-center py-10">
+  <ui-spinner class="w-12 h-12"></ui-spinner>
+</div>
+} @else {
+<!-- Itinerary cards with legs in detail -->
+@if (selectedItinerary(); as chosen) {
+<ul class="space-y-3 p-2">
+  <li
+    class="bg-blue-50 p-3 rounded border shadow-sm flex flex-col justify-between h-full min-h-[160px]"
+    (click)="selectItinerary(chosen)"
+  >
+    <!-- Content section -->
+    <div class="flex gap-3 w-full">
+      <div class="pt-1">
+        <span class="material-symbols-outlined text-2xl">
+          {{ modeToIcon(getPrimaryMode(chosen)).icon }}
+        </span>
+      </div>
+      <div class="flex-1 flex flex-col gap-2">
+        <div class="flex justify-between text-sm font-medium text-gray-700">
+          <span>
+            {{ chosen.start | date : 'shortTime' }} -
+            {{ chosen.end | date : 'shortTime' }}
+          </span>
+          <span>{{ chosen.duration! / 60 | number : '1.0-0' }} min</span>
+        </div>
+        <div class="flex flex-col gap-4 text-sm text-gray-800">
+          @for (leg of chosen.legs; track leg) {
+          <div class="flex gap-2">
+            <div class="flex-1">
+              <div class="flex items-center gap-2 font-medium -ml-1">
+                @if (leg.mode === 'RAIL' || leg.mode === 'SUBWAY' || leg.mode
+                === 'FUNICULAR') {
+                <span class="material-symbols-outlined text-base text-red-600">
+                  {{ modeToIcon(leg.mode).icon }}
+                </span>
+                } @else {
+                <span class="material-symbols-outlined text-base text-blue-600">
+                  {{ modeToIcon(leg.mode!).icon }}
+                </span>
+                }
+                <span>
+                  @if (leg.mode?.toLowerCase() === 'walk') {
+                  {{ 'trip.walking' | translate }}
+                  {{ leg.duration! / 60 | number : '1.0-0' }} min } @else {
+                  {{ leg.route?.shortName || leg.route?.longName || 'N/A' }}
+                  }
+                </span>
+              </div>
+
+              <!-- Steps/Stops list -->
+              @if ( (leg.mode?.toLowerCase() === 'walk' && leg.steps?.length) ||
+              leg.intermediateStops?.length ) {
+              <div
+                class="relative pl-[0.3rem] border-l border-gray-300 space-y-2"
+              >
+                <!-- Walk steps -->
+                @if (leg.mode?.toLowerCase() === 'walk') { @for (step of
+                leg.steps; track step) {
+                <div class="relative flex items-start">
+                  <div
+                    class="absolute -left-[9px] top-1 w-2 h-2 rounded-full bg-blue-600"
+                  ></div>
+                  <div class="pl-2">
+                    {{
+                      step.streetName !== 'road' &&
+                      step.streetName !== 'path' &&
+                      step.streetName !== 'service road' &&
+                      step.streetName !== 'parking aisle'
+                        ? step.streetName
+                        : 'Unnamed street'
+                    }}
+                    – {{ step.distance | number : '1.0-0' }} m
+                  </div>
+                </div>
+                } }
+
+                <!-- Intermediate stops for transit legs -->
+                @if (leg.intermediateStops?.length) { @for (stop of
+                leg.intermediateStops; track stop) {
+                <div class="relative flex items-start">
+                  @if (leg.mode === 'RAIL' || leg.mode === 'SUBWAY' || leg.mode
+                  === 'FUNICULAR') {
+                  <div
+                    class="absolute -left-[9px] top-[0.4rem] w-2 h-2 rounded-full bg-red-600"
+                  ></div>
+                  } @else {
+                  <div
+                    class="absolute -left-[9px] top-[0.4rem] w-2 h-2 rounded-full bg-blue-600"
+                  ></div>
+                  }
+                  <div class="pl-2">{{ stop.name }}</div>
+                </div>
+                } }
+              </div>
+              }
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+  </li>
+  <div class="flex justify-end">
+    <ui-button
+      [label]="'trip.confirm' | translate"
+      [btnStyle]="'bg-blue-600 text-white hover:bg-blue-700'"
+      (click)="confirmSelection()"
+    ></ui-button>
+  </div>
+</ul>
+} @else {
+<!-- Itinerary cards summary legs -->
+<ul class="space-y-3 p-2">
+  @for ( itinerary of (activeMode() ? filteredItineraries() : itineraries());
+  track itinerary.legs ) {
+  <li
+    class="bg-blue-50 p-3 rounded border shadow-sm"
+    (click)="selectItinerary(itinerary)"
+  >
+    <div class="flex gap-3">
+      <div class="pt-1">
+        <span class="material-symbols-outlined text-2xl">
+          {{ modeToIcon(getPrimaryMode(itinerary)).icon }}
+        </span>
+      </div>
+
+      <div class="flex-1">
+        <div class="flex justify-between text-sm font-medium text-gray-700">
+          <span
+            >{{ itinerary.start | date : 'shortTime' }} -
+            {{ itinerary.end | date : 'shortTime' }}</span
+          >
+          <span>{{ itinerary.duration! / 60 | number : '1.0-0' }} min</span>
+        </div>
+        <div
+          class="flex flex-wrap gap-2 mt-2 text-sm text-gray-800 items-center"
+        >
+          @for (leg of itinerary.legs; track leg) { @if ($index > 0) {
+          <span class="material-symbols-outlined text-xs">play_arrow</span>
+          }
+
+          <span class="flex items-center gap-1">
+            <span class="material-symbols-outlined text-xs">
+              {{ modeToIcon(leg.mode!).icon }}
+            </span>
+
+            @if (leg.mode === 'WALK') {
+            {{ leg.duration! / 60 | number : '1.0-0' }} min } @else {
+            {{ leg.route?.shortName || leg.route?.longName || 'N/A' }}
+            }
+          </span>
+          }
+        </div>
+      </div>
+    </div>
+  </li>
+  }
+</ul>
+} }

@@ -1,0 +1,94 @@
+@use '../primitive.scss';
+@tailwind base;
+
+@layer base {
+  :root,
+  .light {
+    // BG
+    --sys-color-bg-primary-rest: var(--ref-palette-gray-100);
+    --sys-color-bg-primary-hover: var(--ref-palette-gray-96);
+    --sys-color-bg-primary-pressed: var(--ref-palette-gray-88);
+    --sys-color-bg-primary-selected: var(--ref-palette-gray-92);
+
+    --sys-color-bg-secondary-rest: var(--ref-palette-gray-98);
+    --sys-color-bg-secondary-hover: var(--ref-palette-gray-94);
+    --sys-color-bg-secondary-pressed: var(--ref-palette-gray-86);
+    --sys-color-bg-secondary-selected: var(--ref-palette-gray-90);
+
+    --sys-color-bg-inverse-rest: var(--ref-palette-gray-16);
+    --sys-color-bg-inverse-darker: var(--ref-palette-gray-90);
+
+    --sys-color-bg-brand-rest: var(--ref-palette-brand-60);
+    --sys-color-bg-brand-hover: var(--ref-palette-brand-50);
+    --sys-color-bg-brand-pressed: var(--ref-palette-brand-30);
+    --sys-color-bg-brand-selected: var(--ref-palette-brand-40);
+    --sys-color-bg-brand-light: var(--ref-palette-brand-100);
+    --sys-color-bg-brand-lighter: var(--ref-palette-brand-110);
+
+    --sys-color-bg-online: var(--ref-palette-green);
+    --sys-color-bg-offline: var(--ref-palette-gray-0);
+    --sys-color-bg-idle: var(--ref-palette-blue);
+    --sys-color-bg-alarm: var(--ref-palette-red);
+    --sys-color-bg-unknown: var(--ref-palette-gray-70);
+    --sys-color-bg-down: var(--ref-palette-orange);
+
+    // TEXT
+    --sys-color-text-primary: var(--ref-palette-gray-0);
+    --sys-color-text-secondary: var(--ref-palette-gray-30);
+    --sys-color-text-tertiary: var(--ref-palette-gray-50);
+
+    --sys-color-text-brand-dark: var(--ref-palette-brand-40);
+    --sys-color-text-brand: var(--ref-palette-brand-60);
+    --sys-color-text-brand-light: var(--ref-palette-brand-100);
+    --sys-color-text-brand-lighter: var(--ref-palette-brand-110);
+    --sys-color-text-on-brand: var(--ref-palette-gray-100);
+
+    --sys-color-text-inverse: var(--ref-palette-gray-100);
+
+    --sys-color-text-danger: var(--ref-palette-red);
+
+    --sys-color-text-online: var(--ref-palette-green);
+    --sys-color-text-offline: var(--ref-palette-gray-0);
+    --sys-color-text-idle: var(--ref-palette-blue);
+    --sys-color-text-alarm: var(--ref-palette-red);
+    --sys-color-text-unknown: var(--ref-palette-gray-70);
+    --sys-color-text-down: var(--ref-palette-orange);
+
+    // BORDER
+    --sys-color-border-primary: var(--ref-palette-gray-0);
+    --sys-color-border-secondary: var(--ref-palette-gray-90);
+    --sys-color-border-tertiary: var(--ref-palette-gray-94);
+    --sys-color-border-brand: var(--ref-palette-brand-60);
+    --sys-color-border-on-brand: var(--ref-palette-gray-100);
+    --sys-color-border-danger: var(--ref-palette-red);
+
+    // --color-status-unknown: 200, 200, 200;
+    // --color-status-down: 0, 0, 0;
+    // --color-status-online: 64, 168, 69;
+    // --color-status-offline: 147, 148, 142;
+    // --color-status-standby: 64, 168, 69;
+    // --color-status-idle: 170, 232, 178;
+    // --color-status-inactive: 255, 255, 255;
+    // --color-status-maintenance: 64, 168, 69;
+    // --color-status-busy: 64, 168, 69;
+    // --color-status-updating: 64, 168, 69;
+    // --color-status-configuring: 64, 168, 69;
+    // --color-status-alarm: 249, 7, 22;
+    // --color-status-warning: 255, 202, 3;
+
+    // GENERAL
+    --color-status-online: var(--sys-color-text-online);
+    --color-status-offline: var(--sys-color-text-offline);
+    --color-status-idle: var(--sys-color-text-idle);
+    --color-status-alarm: var(--sys-color-text-alarm);
+    --color-status-unknown: var(--sys-color-text-unknown);
+    --color-status-down: var(--sys-color-text-down);
+
+    --sys-color-alarm-critical: var(--ref-palette-red-yellow-40);
+    --sys-color-alarm-major: var(--ref-palette-red-yellow-31);
+    --sys-color-alarm-minor: var(--ref-palette-red-yellow-22);
+    --sys-color-alarm-offline: var(--ref-palette-red-yellow-13);
+    --sys-color-alarm-warning: var(--ref-palette-red-yellow-04);
+    --sys-color-alarm-none: var(--ref-palette-green);
+  }
+}

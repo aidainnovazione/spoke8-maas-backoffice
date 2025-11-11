@@ -1,0 +1,28 @@
+<div class="flex flex-1 bg-primary-rest h-9 date-picker">
+  <div class="flex flex-row flex-1 items-center h-full px-2">
+    <form [formGroup]="dateGroup" class="flex flex-1 gap-2">
+      <mat-date-range-input
+        name="dateRange"
+        [formGroup]="dateGroup"
+        [rangePicker]="picker"
+        class="flex items-center text-primary"
+        (dateRangeChange)="onDateRangeChange($event)"
+      >
+        <input
+          matStartDate
+          formControlName="start"
+          [placeholder]="'filter.chooseStartDate' | translate"
+        />
+        <input
+          matEndDate
+          formControlName="end"
+          [placeholder]="'filter.chooseEndDate' | translate"
+        />
+      </mat-date-range-input>
+      <mat-date-range-picker #picker></mat-date-range-picker>
+    </form>
+    <mat-icon (click)="picker.open()" class="text-secondary cursor-pointer"
+      >event</mat-icon
+    >
+  </div>
+</div>

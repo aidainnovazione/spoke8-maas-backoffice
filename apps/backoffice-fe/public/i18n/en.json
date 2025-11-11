@@ -1,0 +1,223 @@
+{
+  "common": {
+    "language": "Language",
+    "settings": "Settings",
+    "theme": "Theme",
+    "search": "Search",
+    "cancel": "Cancel",
+    "close": "Close",
+    "clear": "Clear",
+    "save": "Save",
+    "add": "Add",
+    "create": "Create",
+    "refresh": "Refresh",
+    "remove": "Remove",
+    "actions": "Actions",
+    "commands": "Commands",
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirmDelete": "Are you sure you want to delete {{name}}?",
+    "noRows": "No rows to show",
+    "events": "Events",
+    "hoursShort": "h",
+    "name": "Name",
+    "apply": "Apply",
+    "selectAll": "Select all",
+    "noData": "No data to show",
+    "success": "Success",
+    "error": {
+      "download": "Error downloading file",
+      "error": "Error"
+    },
+    "list": "List",
+    "map": "Map",
+    "uploadFile": "Upload file",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "sidebar": {
+    "management": "Management"
+  },
+  "button": {
+    "refresh": "Refresh",
+    "add": "Add"
+  },
+  "trip": {
+    "trip": "Trip",
+    "trips": "Trips",
+    "start": "Start",
+    "destination": "Destination",
+    "date": "Date",
+    "startLocation": "Enter start location",
+    "destinationLocation": "Enter destination",
+    "selectOnMap": "Select on map",
+    "directions": "Directions",
+    "subtitle": "Point of interest page",
+    "map": "Map",
+    "search": "Search",
+    "confirm": "Confirm",
+    "walking": "Walk",
+    "mode": {
+      "bus": "Bus",
+      "tram": "Tram",
+      "subway": "Subway",
+      "train": "Train",
+      "walk": "Walk",
+      "bike": "Bike",
+      "car": "Car",
+      "funicular": "Funicular"
+    }
+  },
+  "otp": {
+    "manageOTP": "Manage OTP",
+    "subtitle": "OTP management page",
+    "selectInstance": "Select OTP instance",
+    "instances": {
+      "instances": "Instances",
+      "table": "Instances table",
+      "name": "Name",
+      "created": "Creation date",
+      "failedTitle": "Failed Execution",
+      "confirmDeleteMessage": "Are you sure you want to delete the instance '{{name}}'? This action cannot be undone.",
+      "addTitle": "Add new instance",
+      "instanceName": "Instance Name",
+      "status": {
+        "status": "Status",
+        "RUNNING": "RUNNING",
+        "OFF": "OFF",
+        "FAILED": "FAILED",
+        "PENDING": "PENDING"
+      }
+    },
+    "sources": {
+      "sources": "Sources",
+      "table": "Table sources",
+      "feedId": "Feed Id",
+      "snapshotUrl": "Snapshot URL",
+      "type": "Type",
+      "region": "Region",
+      "created": "Creation date",
+      "updated": "Update date",
+      "valid": "Validity",
+      "invalidModal": "Invalid format",
+      "invalidMessage": "Missing required elements",
+      "confirmDeleteMessage": "Are you sure you want to delete the source '{{name}}'? This action cannot be undone.",
+      "status": {
+        "VALID": "VALID",
+        "INVALID": "INVALID"
+      },
+      "addFile": "Upload transit feed file"
+    },
+    "uploaded": "Uploaded files",
+    "build": {
+      "build": "Build",
+      "buildOTP": "Build OTP",
+      "table": "Build Table",
+      "name": "Name",
+      "startDate": "Start build date",
+      "endDate": "End build date",
+      "transitFeeds": "Transit feeds",
+      "status": "Status",
+      "modalTitle": "Select sources to build",
+      "editTitle": "Edit sources to build",
+      "create": "Create",
+      "buildName": "Build Name",
+      "groupFilePattern": "Group File Pattern",
+      "configuration": "Build Configuration",
+      "failedTitle": "Build Failed",
+      "completedTitle": "Build Completed",
+      "confirmDeleteMessage": "Are you sure you want to delete the build '{{name}}'? This action cannot be undone."
+    }
+  },
+  "BUILD": {
+    "CREATED_SUCCESS": "Build created successfully.",
+    "CREATED_FAILED": "Failed to create build.",
+    "STARTED_SUCCESS": "Build started successfully.",
+    "STARTED_FAILED": "Failed to start build.",
+    "STOPPED_SUCCESS": "Build stopped successfully.",
+    "STOPPED_FAILED": "Failed to stop build.",
+    "FETCH_FAILED": "Failed to fetch build.",
+    "LIST_FAILED": "Failed to load builds list.",
+    "UPDATED_SUCCESS": "Build updated successfully.",
+    "UPDATED_FAILED": "Failed to update build.",
+    "DELETED_SUCCESS": "Build deleted successfully.",
+    "DELETED_FAILED": "Failed to delete build."
+  },
+  "TRANSIT_FEED": {
+    "CREATED_SUCCESS": "Transit feed created successfully.",
+    "CREATED_FAILED": "Failed to create transit feed.",
+    "MULTI_CREATED_SUCCESS": "Multiple transit feeds created successfully.",
+    "MULTI_CREATED_FAILED": "Failed to create multiple transit feeds.",
+    "FETCH_FAILED": "Failed to fetch transit feed.",
+    "LIST_FAILED": "Failed to load transit feeds list.",
+    "UPDATED_SUCCESS": "Transit feed updated successfully.",
+    "UPDATED_FAILED": "Failed to update transit feed.",
+    "DELETED_SUCCESS": "Transit feed deleted successfully.",
+    "DELETED_FAILED": "Failed to delete transit feed.",
+    "FILE_UPLOAD_SUCCESS": "File uploaded successfully.",
+    "FILE_UPLOAD_FAILED": "Failed to upload file."
+  },
+  "INSTANCE": {
+    "CREATED": "Instance created successfully.",
+    "CREATE_FAILED": "Failed to create instance.",
+    "GET_FAILED": "Failed to fetch instance.",
+    "LIST_FAILED": "Failed to load instances list.",
+    "DELETED": "Instance deleted successfully.",
+    "DELETE_FAILED": "Failed to delete instance.",
+    "STARTED": "Instance started successfully.",
+    "START_FAILED": "Failed to start instance.",
+    "STOPPED": "Instance stopped successfully.",
+    "STOP_FAILED": "Failed to stop instance."
+  },
+  "status": {
+    "COMPLETED": "COMPLETED",
+    "SCHEDULED": "SCHEDULED",
+    "STOPPED": "STOPPED",
+    "FAILED": "FAILED",
+    "RUNNING": "RUNNING",
+    "OFF": "OFF",
+    "DEFAULT": "---"
+  },
+  "report": {
+    "report": "Report",
+    "co2Label": "CO2 Saved",
+    "kmLabel": "Kilometers Traveled",
+    "viaggiLabel": "Number of Trips",
+    "mediaViaggiLabel": "Weekly Trip Average",
+    "tempoMedioLabel": "Average Travel Time",
+    "commonRoute": "Most common route",
+    "hourlyDistribution": "Hourly distribution",
+    "loadingRoute": "Loading route...",
+    "errorLoadingRoute": "Error loading route"
+  },
+  "dialog": {
+    "uploadDocument": "Upload document",
+    "chooseFileToUpload": "Choose file to upload",
+    "confirmDelete": "Confirm deletion",
+    "confirmDeleteMessage": "Are you sure you want to delete the point of interest '{{name}}'? This action cannot be undone.",
+    "addFileData": "Add Transit Data"
+  },
+  "poi": {
+    "poi": "Point of Interest",
+    "pois": "Points of Interest",
+    "addDialog": "Add Point of Interest",
+    "name": "Name",
+    "description": "Description",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "toastr": {
+      "load_error": "Failed to load POIs",
+      "create_success": "POI created successfully",
+      "create_error": "Failed to create POI",
+      "file_read_error": "Failed to read file",
+      "file_upload_success": "File uploaded successfully",
+      "file_upload_error": "File upload failed",
+      "update_success": "POI updated successfully",
+      "update_error": "Failed to update POI",
+      "delete_success": "POI deleted successfully",
+      "delete_error": "Failed to delete POI",
+      "geojson_parse_error": "Failed to parse GeoJSON data",
+      "geojson_load_error": "Failed to load POIs by bounds"
+    }
+  }
+}

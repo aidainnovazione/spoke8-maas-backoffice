@@ -1,0 +1,19 @@
+<button
+  class="flex items-center justify-center disabled:opacity-50"
+  type="button"
+  ngClass="{{ mergedStyle() }}"
+  [title]="label() | translate"
+  [disabled]="isBtnDisabled()"
+>
+  @if (isLoading()) {
+    <ui-spinner class="h-4 w-4" />
+  } @else if (icon()) {
+    <mat-icon class="customIconButton">{{ icon() }}</mat-icon>
+  }
+  @if (label()) {
+    <div class="line-clamp-1 select-none text-inherit">
+      {{ label() | translate }}
+    </div>
+  }
+  <ng-content></ng-content>
+</button>

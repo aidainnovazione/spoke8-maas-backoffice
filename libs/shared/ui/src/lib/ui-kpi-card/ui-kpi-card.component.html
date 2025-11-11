@@ -1,0 +1,15 @@
+<ui-card>
+  <ui-card-body class="flex flex-col w-full h-full gap-2 p-4 bg-brand-light">
+    @if (isLoading()) {
+      <ui-spinner class="w-7 h-7" />
+    } @else {
+      <div class="flex items-end gap-1">
+        <div class="text-xl text-primary leading-[.8]">{{ value() }}</div>
+        <div class="text-sm text-primary leading-[.8]">{{ unit() }}</div>
+      </div>
+    }
+    <div class="text-sm text-secondary line-clamp-2 text-ellipsis">
+      {{ label() }}
+    </div>
+  </ui-card-body>
+</ui-card>

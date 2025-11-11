@@ -1,0 +1,54 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2015",
+    "module": "esnext",
+    "lib": ["es2020", "dom"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@otp-manager/builder": [
+        "libs/otp-manager/feat-otp-manager-builder/src/index.ts"
+      ],
+      "@otp-manager/data-access-otp-manager": [
+        "libs/otp-manager/data-access-otp-manager/src/index.ts"
+      ],
+      "@otp-manager/instances": [
+        "libs/otp-manager/feat-otp-manager-instances/src/index.ts"
+      ],
+      "@otp-manager/shell": [
+        "libs/otp-manager/feat-otp-manager-shell/src/index.ts"
+      ],
+      "@otp-manager/sources": [
+        "libs/otp-manager/feat-otp-manager-sources/src/index.ts"
+      ],
+      "@poi/data-access-poi": ["libs/poi/data-access-poi/src/index.ts"],
+      "@poi/list": ["libs/poi/feat-poi-list/src/index.ts"],
+      "@poi/map": ["libs/poi/feat-poi-map/src/index.ts"],
+      "@poi/shell": ["libs/poi/feat-poi-shell/src/index.ts"],
+      "@proto": ["libs/pb/src/index.ts"],
+      "@report/data-access": ["libs/report/data-access-report/src/index.ts"],
+      "@report/feat-report-detail": [
+        "libs/report/feat-report-detail/src/index.ts"
+      ],
+      "@report/shell": ["libs/report/feat-report-shell/src/index.ts"],
+      "@shared/auth": ["libs/shared/auth/src/index.ts"],
+      "@shared/config": ["libs/shared/config/src/index.ts"],
+      "@shared/pipes": ["libs/shared/pipes/src/index.ts"],
+      "@shared/ui": ["libs/shared/ui/src/index.ts"],
+      "@shared/utils": ["libs/shared/utils/src/index.ts"],
+      "@trip/data-access": ["libs/trip/data-access-trip/src/index.ts"],
+      "@trip/finder": ["libs/trip/feat-trip-finder/src/index.ts"],
+      "@trip/shell": ["libs/trip/feat-trip-shell/src/index.ts"]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}

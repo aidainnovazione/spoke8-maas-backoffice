@@ -1,0 +1,29 @@
+<div class="relative w-full h-full">
+  <!-- Indicatore di caricamento -->
+  @if (isLoading()) {
+  <div
+    class="absolute top-4 left-4 z-10 bg-blue-500 text-white px-3 py-2 rounded-lg shadow-md flex items-center gap-2"
+  >
+    <div
+      class="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent"
+    ></div>
+    <span class="text-sm font-medium">Caricamento POI...</span>
+  </div>
+  }
+  <!-- Contatore POI visibili -->
+  <div
+    class="absolute top-4 right-4 z-10 bg-white/90 backdrop-blur-sm px-3 py-2 rounded-lg shadow-md"
+  >
+    <span class="text-sm font-medium text-gray-700">
+      POI visibili: {{ visiblePoisCount() }}
+    </span>
+  </div>
+  <!-- Componente mappa -->
+  <ui-poi-map
+    [poisGeoJson]="poisGeoJsonData()"
+    [autoFitBounds]="isInitialLoad()"
+    (boundsChanged)="loadPoisForBounds($event)"
+    (visiblePoisCount)="onVisiblePoisCountChanged($event)"
+    class="w-full h-full"
+  ></ui-poi-map>
+</div>

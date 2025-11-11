@@ -1,0 +1,14 @@
+.sidebarIcon {
+  font-size: 20px;
+  height: 20px;
+  width: 20px;
+  min-width: 20px;
+}
+
+.defaultTab {
+  @apply text-primary bg-secondary-rest hover:bg-secondary-hover font-medium;
+}
+
+.currentTab {
+  @apply text-brand bg-secondary-selected hover:bg-secondary-pressed font-semibold;
+}
